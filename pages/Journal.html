@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPPOT SPORTS SCIENCE JOURNAL</title>
+    
+    <link rel="preconnect" href="https://script.google.com">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Noto+Serif+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Serif KR', serif; background-color: #f0f2f5; color: #111; overflow-x: hidden; word-break: keep-all; }
+        .font-english { font-family: 'Playfair Display', serif; }
+        .journal-border-top { border-top: 4px solid #111; }
+        .journal-border-bottom { border-bottom: 2px solid #111; }
+        .journal-divider { border-right: 1px solid #ccc; }
+        .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .line-clamp-4 { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+        #article-modal, #archive-modal { display: none; }
+        #article-modal.active, #archive-modal.active { display: flex; }
+        .loader { border: 4px solid #cbd5e1; border-top: 4px solid #111; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .nav-arrow { cursor: pointer; padding: 0 10px; font-size: 1.2rem; color: #888; transition: color 0.3s; user-select: none; }
+        .nav-arrow:hover { color: #000; }
+        .nav-arrow.disabled { opacity: 0; pointer-events: none; }
+
+        /* ===== 울트라 와이드 모드 ===== */
+        body.is-wide .max-w-6xl {
+            max-width: 1900px !important;
+        }
+        .wide-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .wide-column {
+            min-width: 0;
+        }
+        .wide-column-left {
+            padding-right: 2rem;
+            border-right: 1px solid #ccc;
+        }
+        .wide-column-right {
+            padding-left: 0;
+        }
+        #wide-mode-btn.active {
+            background-color: #111;
+            color: #fff;
+        }
+
+        /* ===== 헤더 레이아웃 반응형 조정 ===== */
+        .header-controls {
+            grid-template-columns: 1fr auto auto;
+            gap: 0.5rem;
+        }
+
+        body.is-wide .header-controls {
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: nowrap;
+        }
+
+        .button-group button {
+            white-space: nowrap;
+            font-size: 0.7rem;
+        }
+
+        @media (min-width: 768px) {
+            .button-group button {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* ===== 모바일 최적화 ===== */
+        @media (max-width: 768px) {
+            #wide-mode-btn {
+                display: none;
+            }
+
+            .header-controls {
+                grid-template-columns: 1fr !important;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+
+            .vol-section {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0.5rem 0;
+            }
+
+            .nav-arrow {
+                padding: 0 8px;
+                font-size: 1rem;
+            }
+
+            #vol-display {
+                text-align: center;
+                font-size: 0.8rem !important;
+            }
+
+            .button-group {
+                justify-content: center;
+                padding: 0.5rem 0;
+            }
+
+            .button-group button {
+                font-size: 0.65rem;
+                padding: 0.5rem 0.75rem !important;
+            }
+
+            .search-section {
+                display: flex;
+                justify-content: center;
+                gap: 0.5rem;
+                padding: 0.5rem 0;
+            }
+
+            .search-section input {
+                width: 100%;
+                max-width: 180px !important;
+                font-size: 0.75rem;
+                padding: 0.5rem !important;
+            }
+
+            .search-section button {
+                font-size: 0.65rem;
+                padding: 0.5rem 0.75rem !important;
+            }
+        }
+
+        /* 태블릿 사이즈 조정 */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .header-controls {
+                grid-template-columns: 1fr auto 1fr;
+                gap: 0.75rem;
+            }
+
+            .button-group button {
+                font-size: 0.7rem;
+                padding: 0.4rem 0.6rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+
+    <div id="side-nav" class="fixed inset-0 bg-black bg-opacity-95 z-50 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center backdrop-blur-md">
+        <button onclick="toggleNav()" class="absolute top-8 right-8 text-white text-5xl">&times;</button>
+        <nav class="flex flex-col items-center gap-8 text-2xl md:text-4xl font-bold font-english">
+            <a href="../index.html" class="text-white hover:text-gray-400">Return to SUPPOT Home</a>
+            <a href="https://malin92.tistory.com/" target="_blank" class="text-white hover:text-gray-400">Tistory Blog</a>
+        </nav>
+    </div>
+
+    <header class="max-w-6xl mx-auto px-4 pt-6 pb-2">
+        <div class="flex justify-between items-end border-b border-black pb-2 mb-2">
+            <div class="text-sm font-bold tracking-widest text-gray-500">MONTHLY EDITION</div>
+            <div class="flex items-center gap-6">
+                <button onclick="openArchiveModal()" id="current-issue-btn" class="text-sm font-bold tracking-widest text-black uppercase font-english hover:text-gray-500 border-b border-transparent hover:border-black pb-1">ISSUE SELECTOR</button>
+                <button onclick="toggleNav()" class="text-black"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+            </div>
+        </div>
+        <h1 class="font-english text-5xl md:text-7xl font-black text-center tracking-tighter mb-4">The Suppot Journal</h1>
+        
+        <div class="journal-border-top journal-border-bottom py-3 grid gap-2 header-controls">
+            <div class="vol-section font-bold tracking-widest uppercase">
+                <span id="prev-vol-btn" class="nav-arrow" onclick="navigateIssue(1)">&#9664;</span>
+                <span id="vol-display" class="mx-2"></span>
+                <span id="next-vol-btn" class="nav-arrow" onclick="navigateIssue(-1)">&#9654;</span>
+            </div>
+
+            <div class="button-group">
+                <button onclick="sortArticles('latest')" class="text-xs font-bold border px-2 py-1 hover:bg-gray-100">최신순</button>
+                <button onclick="sortArticles('shuffle')" class="text-xs font-bold border px-2 py-1 hover:bg-gray-100">셔플</button>
+                <button onclick="toggleWideMode()" id="wide-mode-btn" class="text-xs font-bold border px-2 py-1 hover:bg-gray-100">와이드</button>
+            </div>
+
+            <div class="search-section">
+                <input type="text" id="search-input" placeholder="검색..." class="border border-gray-400 bg-transparent px-3 py-1 focus:outline-none text-sm">
+                <button onclick="handleSearch()" class="bg-black text-white px-3 py-1 font-bold text-xs shrink-0">검색</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div id="loading-state" class="flex flex-col items-center justify-center py-32"><div class="loader mb-6"></div></div>
+        <div id="articles-container" style="display: none;"></div>
+        <div id="no-results" class="hidden text-center py-20 text-xl font-bold text-gray-500">기사가 없습니다.</div>
+    </main>
+
+    <div id="article-modal" class="fixed inset-0 bg-black bg-opacity-90 z-40 justify-center items-center p-4 backdrop-blur-sm"><div class="bg-white w-full max-w-4xl max-h-[90vh] overflow-y-auto relative rounded p-8 md:p-12"><button onclick="closeModal('article-modal')" class="absolute top-4 right-6 text-3xl font-bold">&times;</button><div id="modal-content"></div></div></div>
+    
+    <div id="archive-modal" class="fixed inset-0 bg-black bg-opacity-80 z-40 justify-center items-center p-4 backdrop-blur-md"><div class="bg-[#f0f2f5] w-full max-w-2xl max-h-full overflow-y-auto relative rounded p-8"><button onclick="closeModal('archive-modal')" class="absolute top-4 right-6 text-3xl font-bold">&times;</button><h2 class="font-english text-4xl font-black text-center mb-8">Select Issue</h2><div id="archive-list" class="flex flex-col gap-6"></div></div></div>
+
+    <script>
+        const GAS_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbys-oOmJWoKhijmanaovdUyBiVnrce0Cv-4gOP3koG4ezjIll0w50ektdkfP-rFjdQL4w/exec';
+        let allArticles = [];
+        let availableIssues = [];
+        let currentSelectedIssue = '';
+        const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+        let isWideMode = false;
+
+        async function fetchTistoryRSS() {
+            // 1. 브라우저 캐시(로컬 스토리지) 확인 후 즉시 렌더링
+            const cachedData = localStorage.getItem('suppot_journal_cache');
+            if (cachedData) {
+                const parsedData = JSON.parse(cachedData);
+                allArticles = parsedData.map((item, index) => ({
+                    id: index, title: item.title, link: item.link, date: item.date,
+                    imgSrc: item.image, excerpt: item.summary
+                }));
+                processData(); 
+            }
+
+            try {
+                // 2. 백그라운드 데이터 갱신
+                const response = await fetch(GAS_BACKEND_URL + '?t=' + new Date().getTime());
+                const jsonData = await response.json();
+                
+                if (jsonData.status === 'success') {
+                    localStorage.setItem('suppot_journal_cache', JSON.stringify(jsonData.data));
+                    
+                    // 캐시가 없었던 최초 접속일 경우에만 화면 새로 렌더링
+                    if (!cachedData) {
+                        allArticles = jsonData.data.map((item, index) => ({
+                            id: index, title: item.title, link: item.link, date: item.date,
+                            imgSrc: item.image, excerpt: item.summary
+                        }));
+                        processData();
+                    }
+                }
+            } catch (error) { 
+                if (!cachedData) {
+                    document.getElementById('loading-state').style.display = 'none'; 
+                    document.getElementById('no-results').style.display = 'block'; 
+                }
+            }
+        }
+
+        function processData() {
+            const issuesSet = new Set(allArticles.map(a => a.date.substring(0, 7)));
+            availableIssues = Array.from(issuesSet).sort().reverse();
+            if(availableIssues.length > 0) { 
+                currentSelectedIssue = availableIssues[0]; 
+                updateIssueDisplay(); 
+                document.getElementById('loading-state').style.display = 'none'; 
+                renderArticles(); 
+            }
+        }
+
+        function updateIssueDisplay() {
+            const [year, month] = currentSelectedIssue.split('-');
+            document.getElementById('current-issue-btn').innerText = `${monthNames[parseInt(month)-1]} ${year}`;
+            let vol = (parseInt(year) - 2026) * 12 + (parseInt(month) - 6) + 1;
+            document.getElementById('vol-display').innerHTML = `VOL. ${vol > 0 ? (vol < 10 ? '0'+vol : vol) : '01'} <span class="text-gray-400 mx-2">|</span> SPORTS SCIENCE & EDITORIAL`;
+            updateNavigationArrows();
+        }
+
+        function navigateIssue(direction) {
+            const currentIndex = availableIssues.indexOf(currentSelectedIssue);
+            const newIndex = currentIndex + direction;
+            if (newIndex >= 0 && newIndex < availableIssues.length) {
+                currentSelectedIssue = availableIssues[newIndex];
+                updateIssueDisplay();
+                renderArticles();
+            }
+        }
+
+        function updateNavigationArrows() {
+            const currentIndex = availableIssues.indexOf(currentSelectedIssue);
+            document.getElementById('prev-vol-btn').classList.toggle('disabled', currentIndex >= availableIssues.length - 1);
+            document.getElementById('next-vol-btn').classList.toggle('disabled', currentIndex <= 0);
+        }
+
+        function buildArticleColumnHTML(articlesToRender) {
+            let html = '';
+            let remaining = [...articlesToRender];
+            const fallbackImg = "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000";
+
+            if(remaining.length > 0) {
+                const h = remaining.shift();
+                html += `<div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12 journal-border-bottom pb-8"><article class="md:col-span-8 cursor-pointer group flex flex-col md:flex-row gap-6 pr-6 journal-divider" onclick="openModal('article-modal', ${h.id})"><div class="flex-1 flex flex-col justify-center"><h2 class="text-4xl font-black mb-4">${h.title}</h2><p class="text-lg text-gray-700 line-clamp-4">${h.excerpt}</p></div><img src="${h.imgSrc || fallbackImg}" class="w-full md:w-1/2 h-72 object-cover grayscale group-hover:grayscale-0 transition"></article>${remaining.length > 0 ? `<aside class="md:col-span-4 flex flex-col gap-6 pl-2">${remaining.splice(0,2).map(s => `<article class="cursor-pointer border-t pt-4" onclick="openModal('article-modal', ${s.id})"><h3 class="text-xl font-bold">${s.title}</h3><p class="text-sm text-gray-600 line-clamp-3">${s.excerpt}</p></article>`).join('')}</aside>` : ''}</div>`;
+            }
+            if(remaining.length > 0) {
+                html += `<div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12 journal-border-bottom pb-8">
+                    ${remaining.length > 0 ? 
+                        `<aside class="md:col-span-3 flex flex-col gap-6 pr-6 journal-divider">
+                            ${remaining.splice(0,3).map(s => `
+                                <article class="cursor-pointer border-b pb-4" onclick="openModal('article-modal', ${s.id})">
+                                    <h3 class="text-xl font-bold">${s.title}</h3>
+                                </article>
+                            `).join('')}
+                        </aside>` : ''
+                    }
+                    ${remaining.length > 0 ? (() => { 
+                        const m = remaining.shift(); 
+                        return `
+                            <article class="md:col-span-9 cursor-pointer flex flex-col md:flex-row gap-6 pl-2" onclick="openModal('article-modal', ${m.id})">
+                                <img src="${m.imgSrc || fallbackImg}" class="w-full md:w-1/2 h-80 object-cover grayscale hover:grayscale-0 transition">
+                                <div class="flex-1 flex flex-col justify-center">
+                                    <h2 class="text-4xl font-black mb-4">${m.title}</h2>
+                                    <p class="text-lg text-gray-600 line-clamp-4">${m.excerpt || ''}</p>
+                                </div>
+                            </article>`; 
+                    })() : ''}
+                </div>`;
+            }
+            for(let i=0; i<2; i++){ if(remaining.length > 0) html += `<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">${remaining.splice(0,3).map(s => `<article class="cursor-pointer" onclick="openModal('article-modal', ${s.id})"><img src="${s.imgSrc || fallbackImg}" class="w-full h-48 object-cover mb-4 grayscale hover:grayscale-0"><h3 class="text-lg font-bold">${s.title}</h3></article>`).join('')}</div>`; }
+            if(remaining.length > 0) html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 pt-8 border-t-2 border-black">${remaining.map(l => `<article class="cursor-pointer flex gap-4 border-b pb-4" onclick="openModal('article-modal', ${l.id})"><img src="${l.imgSrc || fallbackImg}" class="w-24 h-24 object-cover grayscale"><h3>${l.title}</h3></article>`).join('')}</div>`;
+
+            return html;
+        }
+
+        function renderArticles(data) {
+            const articlesToRender = data || allArticles.filter(a => a.date.startsWith(currentSelectedIssue));
+            const container = document.getElementById('articles-container');
+            const noResults = document.getElementById('no-results');
+            container.innerHTML = '';
+
+            if(articlesToRender.length === 0) { container.style.display = 'none'; noResults.style.display = 'block'; return; }
+            container.style.display = 'block'; noResults.style.display = 'none';
+
+            if (isWideMode && articlesToRender.length > 1) {
+                const half = Math.ceil(articlesToRender.length / 2);
+                const leftArticles = articlesToRender.slice(0, half);
+                const rightArticles = articlesToRender.slice(half);
+                container.innerHTML = `<div class="wide-columns">
+                    <div class="wide-column wide-column-left">${buildArticleColumnHTML(leftArticles)}</div>
+                    <div class="wide-column wide-column-right">${buildArticleColumnHTML(rightArticles)}</div>
+                </div>`;
+            } else {
+                container.innerHTML = buildArticleColumnHTML(articlesToRender);
+            }
+        }
+
+        function openModal(modalId, id) {
+            const article = allArticles.find(a => a.id === id);
+            document.getElementById('modal-content').innerHTML = `<h1 class="text-4xl font-black mb-4">${article.title}</h1><img src="${article.imgSrc}" class="w-full h-[500px] object-cover mb-6"><div class="text-lg">${article.excerpt}</div><a href="${article.link}" target="_blank" class="mt-8 block bg-black text-white p-4 text-center">블로그 원문 보기</a>`;
+            document.getElementById('article-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) { 
+            document.getElementById(id).classList.remove('active'); 
+            document.body.style.overflow = 'auto'; 
+            document.activeElement.blur(); 
+        }
+
+        function openArchiveModal() { 
+            const list = document.getElementById('archive-list'); 
+            list.innerHTML = '';
+            availableIssues.forEach(i => { 
+                const b = document.createElement('button'); 
+                b.className = `p-4 border ${i===currentSelectedIssue?'bg-black text-white':'bg-white'}`; 
+                b.innerText = i; 
+                b.onclick = () => { currentSelectedIssue=i; renderArticles(); closeModal('archive-modal'); updateIssueDisplay(); }; 
+                list.appendChild(b); 
+            });
+            document.getElementById('archive-modal').classList.add('active'); 
+        }
+
+        function handleSearch() {
+            const kw = document.getElementById('search-input').value.toLowerCase();
+            renderArticles(allArticles.filter(a => a.title.toLowerCase().includes(kw) || a.excerpt.toLowerCase().includes(kw)));
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal('article-modal');
+                const nav = document.getElementById('side-nav');
+                if (!nav.classList.contains('translate-x-full')) {
+                    nav.classList.add('translate-x-full');
+                }
+            }
+            if (e.key === 'ArrowRight') navigateArticle(1);
+            if (e.key === 'ArrowLeft') navigateArticle(-1);
+        });
+        
+        function navigateArticle(dir) {
+            const modal = document.getElementById('article-modal');
+            if (!modal.classList.contains('active')) return;
+            
+            const currentTitle = document.querySelector('#modal-content h1').innerText;
+            const currentIndex = allArticles.findIndex(a => a.title === currentTitle);
+            const newIndex = currentIndex + dir;
+            
+            if (newIndex >= 0 && newIndex < allArticles.length) {
+                openModal('article-modal', allArticles[newIndex].id);
+            }
+        }
+        
+        function sortArticles(type) {
+            if (type === 'latest') {
+                allArticles.sort((a, b) => new Date(b.date) - new Date(a.date));
+            } else {
+                allArticles.sort(() => Math.random() - 0.5);
+            }
+            renderArticles();
+        }
+
+        function toggleNav() { 
+            const n = document.getElementById('side-nav'); 
+            n.classList.toggle('translate-x-full'); 
+        }
+
+        function toggleWideMode() {
+            isWideMode = !isWideMode;
+            document.body.classList.toggle('is-wide', isWideMode);
+            const btn = document.getElementById('wide-mode-btn');
+            btn.classList.toggle('active', isWideMode);
+            btn.innerText = isWideMode ? '일반' : '와이드';
+            if (allArticles.length > 0) renderArticles();
+        }
+
+        // 실행 시점을 onload에서 DOMContentLoaded로 앞당겨 렌더링을 최우선으로 실행
+        document.addEventListener("DOMContentLoaded", fetchTistoryRSS);
+    </script>
+</body>
+</html>

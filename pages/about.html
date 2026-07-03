@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>서폿 소개 | 컨디셔닝 서폿</title>
-    <!-- 상위 폴더 탈출 후 소문자 css 폴더 내 style.css 로드 -->
     <link rel="stylesheet" href="../css/style.css">
+    
+    <link rel="preload" href="../assets/logo.jpg" as="image">
+
     <style>
         /* 시설 갤러리 전용 프리미엄 그리드 스타일 */
         .facility-grid {
@@ -66,7 +68,7 @@
             line-height: 1.5;
         }
 
-        /* 💡 위아래 세로 배치를 위한 정렬 스타일 (폭을 100% 다 쓰게 변경) */
+        /* 위아래 세로 배치를 위한 정렬 스타일 (폭을 100% 다 쓰게 변경) */
         .scope-grid-two {
             display: grid;
             grid-template-columns: 1fr; /* 세로 1열로 변경하여 위아래 정렬 */
@@ -85,7 +87,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            /* 💡 가로로 무한히 늘어나며 화면 밖으로 탈출하는 스크롤 버그 원천 봉쇄 */
+            /* 가로로 무한히 늘어나며 화면 밖으로 탈출하는 스크롤 버그 원천 봉쇄 */
             width: 100%;
             max-width: 100%;
             overflow: hidden; 
@@ -106,21 +108,26 @@
             margin-bottom: 30px;
         }
 
-        /* 무한 정밀 슬라이더 프레임 (회색 테두리를 없애고 카드 배경과 일체화) */
+        /* 무한 정밀 슬라이더 프레임 */
         .marquee-container {
             width: 100%;
             max-width: 100%;
             overflow: hidden;
             position: relative;
-            background-color: transparent; /* 카드 배경(#ffffff)과 완전히 일치하도록 투명으로 변경 */
-            padding: 10px 0; /* 슬라이더 패딩을 카드 규격에 맞춰 정돈 */
+            background-color: transparent; /* 카드 배경(#ffffff)과 일치하도록 투명으로 변경 */
+            padding: 10px 0;
         }
 
-        /* 슬라이딩 트랙 레일 */
+        /* 슬라이딩 트랙 레일 - GPU 가속 추가 적용 */
         .marquee-track {
             display: flex;
             width: max-content;
             animation: marqueeEffect 30s linear infinite; /* 천천히 롤링 */
+            
+            /* 브라우저에 GPU 가속을 강제하여 버벅거림 완벽 제거 */
+            will-change: transform;
+            -webkit-transform-style: preserve-3d;
+            transform-style: preserve-3d;
         }
 
         .marquee-track img {
@@ -138,15 +145,22 @@
             transform: scale(1.03);
         }
 
-        /* 끊김 현상 없는 자연스러운 흐름을 위한 CSS Keyframes 루프 애니메이션 */
+        /* 끊김 현상 없는 CSS Keyframes 루프 애니메이션 */
         @keyframes marqueeEffect {
             0% {
                 transform: translate3d(0, 0, 0);
             }
             100% {
-                /* 전체 가식 이미지 세트가 한 사이클 돌았을 때 정확히 절반 지점(-50%)으로 튕김현상 없이 리턴 */
                 transform: translate3d(-50%, 0, 0);
             }
+        }
+
+        /* 파트너십 그리드 (하단에 있던 스타일 상단 통합) */
+        .partnership-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
         }
 
         /* 반응형 뷰포트 조절 */
@@ -155,6 +169,10 @@
                 grid-template-columns: repeat(2, 1fr);
                 gap: 20px;
             }
+        }
+
+        @media screen and (max-width: 768px) {
+            .partnership-grid { grid-template-columns: 1fr; }
         }
 
         @media screen and (max-width: 600px) {
@@ -172,7 +190,6 @@
 </head>
 <body class="about-page">
 
-    <!-- 고정 상단 영역 -->
     <div class="fixed-top-area">
         <div class="top-slogan-banner">
             <div class="container text-center">
@@ -181,7 +198,8 @@
         </div>
         <header>
             <div class="header-container">
-                <div class="logo"><a href="../index.html" style="text-decoration:none; color:#111; display:flex; align-items:center; gap:10px;"><img src="../assets/logo.jpg" alt="로고" style="height:30px;">스포츠 컨디셔닝 서폿</a></div>                <nav id="main-nav">
+                <div class="logo"><a href="../index.html" style="text-decoration:none; color:#111; display:flex; align-items:center; gap:10px;"><img src="../assets/logo.jpg" alt="로고" style="height:30px;">스포츠 컨디셔닝 서폿</a></div>                
+                <nav id="main-nav">
                     <ul>
                         <li><a href="../index.html">Home</a></li>
                         <li><a href="./about.html" class="active">서폿 소개</a></li>
@@ -189,6 +207,7 @@
                         <li><a href="./pricing.html">가격 안내</a></li>
                         <li><a href="./reviews.html">후기 모음</a></li>
                         <li><a href="./contact.html">문의하기</a></li>
+                        <li><a href="./Journal.html">서폿 저널</a></li>
                     </ul>
                 </nav>
                 <div class="header-right-group">
@@ -201,7 +220,6 @@
         </header>
     </div>
 
-    <!-- 서브 히어로 -->
     <section class="sub-page-hero text-center">
         <div class="container">
             <h1 class="sub-title">ABOUT US</h1>
@@ -209,7 +227,6 @@
         </div>
     </section>
 
-    <!-- 1. 브랜드 핵심 소개 -->
     <section class="section-padding bg-light" style="padding-top: 40px; padding-bottom: 40px;">
         <div class="container">
             <div class="grid-2">
@@ -239,7 +256,6 @@
         </div>
     </section>
 
-    <!-- 2. 실제 센터 시설 소개 갤러리 (사진 6장 매칭) -->
     <section class="section-padding">
         <div class="container">
             <h2 class="section-title">프리미엄 공간 및 케어 공간 안내</h2>
@@ -249,10 +265,9 @@
             
             <div class="facility-grid">
                 
-                <!-- 이미지 1: center (1).jpg -->
                 <div class="facility-card" onclick="openGalleryModal('../assets/center (2).jpg')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (2).jpg" alt="프라이빗 케어 룸 A">
+                        <img src="../assets/center (2).jpg" alt="프라이빗 케어 룸 A" loading="lazy" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>프라이빗 케어 룸 (A)</h4>
@@ -260,10 +275,9 @@
                     </div>
                 </div>
 
-                <!-- 이미지 2: center (2).jpg -->
-               <div class="facility-card" onclick="openGalleryModal('../assets/center (1).jpg')">
+                <div class="facility-card" onclick="openGalleryModal('../assets/center (1).jpg')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (1).jpg" alt="프라이빗 케어 룸 B">
+                        <img src="../assets/center (1).jpg" alt="프라이빗 케어 룸 B" loading="lazy" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>프라이빗 케어 룸 (B)</h4>
@@ -271,10 +285,9 @@
                     </div>
                 </div>
 
-                <!-- 이미지 3: center (3).jpg -->
                 <div class="facility-card" onclick="openGalleryModal('../assets/center (3).jpg')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (3).jpg" alt="프라이빗 케어 룸 C">
+                        <img src="../assets/center (3).jpg" alt="프라이빗 케어 룸 C" loading="lazy" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>프라이빗 케어 룸 (C)</h4>
@@ -282,10 +295,9 @@
                     </div>
                 </div>
 
-                <!-- 이미지 4: center (4).jpg -->
                 <div class="facility-card" onclick="openGalleryModal('../assets/center (4).jpg')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (4).jpg" alt="컨디셔닝 무브먼트 트레이닝 존 A">
+                        <img src="../assets/center (4).jpg" alt="컨디셔닝 무브먼트 트레이닝 존 A" loading="lazy" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>컨디셔닝 무브먼트 트레이닝 존 (A)</h4>
@@ -293,10 +305,9 @@
                     </div>
                 </div>
 
-                <!-- 이미지 5: center (5).jpg -->
                 <div class="facility-card" onclick="openGalleryModal('../assets/center (5).jpg')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (5).jpg" alt="컨디셔닝 무브먼트 트레이닝 존 B">
+                        <img src="../assets/center (5).jpg" alt="컨디셔닝 무브먼트 트레이닝 존 B" loading="lazy" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>컨디셔닝 무브먼트 트레이닝 존 (B)</h4>
@@ -304,10 +315,9 @@
                     </div>
                 </div>
 
-                <!-- 이미지 6: center (6).jpg -->
                 <div class="facility-card" onclick="openGalleryModal('../assets/center (6).jpg')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (6).jpg" alt="컨설팅 라운지 및 로비 리셉션">
+                        <img src="../assets/center (6).jpg" alt="컨설팅 라운지 및 로비 리셉션" loading="lazy" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>컨설팅 라운지 & 리셉션</h4>
@@ -319,88 +329,73 @@
         </div>
     </section>
 
-    <!-- 3. 센터 비즈니스 스코프 및 외부 협력 사업 -->
     <section class="section-padding bg-light" style="overflow: hidden;">
         <div class="container">
             <h2 class="section-title">전문 연구 기관 및 교육 스코프</h2>
             
             <div class="scope-grid-two">
                 
-                <!-- 상단 카드: 컨디셔닝 무브먼트 및 케어 스터디 -->
                 <div class="scope-item-premium">
                     <div>
                         <h4>컨디셔닝 무브먼트 및 케어 스터디</h4>
                         <p>안산 체육의 전공 학술 모임 및 스태프 스터디를 매주 개설하여, 가장 최신의 에비던스(근거)가 담긴 기법들만 실전에 적용합니다.</p>
                     </div>
                     
-                    <!-- 무한 롤링 슬라이딩 트랙 (대표 이미지를 롤링) -->
                     <div class="marquee-container">
                         <div class="marquee-track">
-                            <!-- 1번 이미지 세트 -->
-                            <img src="../assets/center (4).jpg" alt="Study Pic 1" onclick="openGalleryModal('../assets/center (4).jpg')">
-                            <img src="../assets/center (5).jpg" alt="Study Pic 2" onclick="openGalleryModal('../assets/center (5).jpg')">
-                            <img src="../assets/center (6).jpg" alt="Study Pic 3" onclick="openGalleryModal('../assets/center (6).jpg')">
-                            <img src="../assets/center (1).jpg" alt="Study Pic 4" onclick="openGalleryModal('../assets/center (1).jpg')">
-                            <!-- 💡 [수정완료] 무한 슬라이드를 위한 복제 세트에도 동일한 onclick 및 자막 속성 완벽 추가 -->
-                            <img src="../assets/center (4).jpg" alt="Study Pic 1 duplicated" onclick="openGalleryModal('../assets/center (4).jpg')">
-                            <img src="../assets/center (5).jpg" alt="Study Pic 2 duplicated" onclick="openGalleryModal('../assets/center (5).jpg')">
-                            <img src="../assets/center (6).jpg" alt="Study Pic 3 duplicated" onclick="openGalleryModal('../assets/center (6).jpg')">
-                            <img src="../assets/center (1).jpg" alt="Study Pic 4 duplicated" onclick="openGalleryModal('../assets/center (1).jpg')">
+                            <img src="../assets/center (4).jpg" alt="Study Pic 1" onclick="openGalleryModal('../assets/center (4).jpg')" decoding="async">
+                            <img src="../assets/center (5).jpg" alt="Study Pic 2" onclick="openGalleryModal('../assets/center (5).jpg')" decoding="async">
+                            <img src="../assets/center (6).jpg" alt="Study Pic 3" onclick="openGalleryModal('../assets/center (6).jpg')" decoding="async">
+                            <img src="../assets/center (1).jpg" alt="Study Pic 4" onclick="openGalleryModal('../assets/center (1).jpg')" decoding="async">
+                            <img src="../assets/center (4).jpg" alt="Study Pic 1 duplicated" onclick="openGalleryModal('../assets/center (4).jpg')" decoding="async">
+                            <img src="../assets/center (5).jpg" alt="Study Pic 2 duplicated" onclick="openGalleryModal('../assets/center (5).jpg')" decoding="async">
+                            <img src="../assets/center (6).jpg" alt="Study Pic 3 duplicated" onclick="openGalleryModal('../assets/center (6).jpg')" decoding="async">
+                            <img src="../assets/center (1).jpg" alt="Study Pic 4 duplicated" onclick="openGalleryModal('../assets/center (1).jpg')" decoding="async">
                         </div>
                     </div>
                 </div>
 
-                <!-- 하단 카드: 보건소 / 기업 / 기관 출강 연계 -->
                 <div class="scope-item-premium">
                     <div>
                         <h4>보건소 / 기업 / 기관 출강 연계</h4>
                         <p>안산 시민 보건 안전 센터, 지자체 관공서 및 다수의 기업체 임직원 근골격 케어와 예방 세션 외부 출강을 도맡고 있습니다.</p>
                     </div>
                     
-                    <!-- 무한 롤링 슬라이딩 트랙 -->
                     <div class="marquee-container">
                         <div class="marquee-track">
-                            <img src="../assets/business  (1).jpg" alt="Business 1" onclick="openGalleryModal('../assets/business  (1).jpg')">
-                            <img src="../assets/business  (2).jpg" alt="Business 2" onclick="openGalleryModal('../assets/business  (2).jpg')">
-                            <img src="../assets/business  (3).jpg" alt="Business 3" onclick="openGalleryModal('../assets/business  (3).jpg')">
-                            <img src="../assets/business  (4).jpg" alt="Business 4" onclick="openGalleryModal('../assets/business  (4).jpg')">
-                            <img src="../assets/business  (5).jpg" alt="Business 5" onclick="openGalleryModal('../assets/business  (5).jpg')">
-                            <img src="../assets/business  (6).jpg" alt="Business 6" onclick="openGalleryModal('../assets/business  (6).jpg')">
-                            <img src="../assets/business  (7).jpg" alt="Business 7" onclick="openGalleryModal('../assets/business  (7).jpg')">
-                            <img src="../assets/business  (9).jpg" alt="Business 9" onclick="openGalleryModal('../assets/business  (9).jpg')">
-                            <img src="../assets/business  ().jpg" alt="Business Empty" onclick="openGalleryModal('../assets/business  ().jpg')">
-                                <!-- 💡무한 슬라이드를 위한 복제 세트에도 동일한 onclick 및 자막 속성 완벽 추가 -->
-                            <img src="../assets/business  (1).jpg" alt="Business 1" onclick="openGalleryModal('../assets/business  (1).jpg')">
-                            <img src="../assets/business  (2).jpg" alt="Business 2" onclick="openGalleryModal('../assets/business  (2).jpg')">
-                            <img src="../assets/business  (3).jpg" alt="Business 3" onclick="openGalleryModal('../assets/business  (3).jpg')">
-                            <img src="../assets/business  (4).jpg" alt="Business 4" onclick="openGalleryModal('../assets/business  (4).jpg')">
-                            <img src="../assets/business  (5).jpg" alt="Business 5" onclick="openGalleryModal('../assets/business  (5).jpg')">
-                            <img src="../assets/business  (6).jpg" alt="Business 6" onclick="openGalleryModal('../assets/business  (6).jpg')">
-                            <img src="../assets/business  (7).jpg" alt="Business 7" onclick="openGalleryModal('../assets/business  (7).jpg')">
-                            <img src="../assets/business  (9).jpg" alt="Business 9" onclick="openGalleryModal('../assets/business  (9).jpg')">
-                            <img src="../assets/business  ().jpg" alt="Business Empty" onclick="openGalleryModal('../assets/business  ().jpg')">
+                            <img src="../assets/business  (1).jpg" alt="Business 1" onclick="openGalleryModal('../assets/business  (1).jpg')" decoding="async">
+                            <img src="../assets/business  (2).jpg" alt="Business 2" onclick="openGalleryModal('../assets/business  (2).jpg')" decoding="async">
+                            <img src="../assets/business  (3).jpg" alt="Business 3" onclick="openGalleryModal('../assets/business  (3).jpg')" decoding="async">
+                            <img src="../assets/business  (4).jpg" alt="Business 4" onclick="openGalleryModal('../assets/business  (4).jpg')" decoding="async">
+                            <img src="../assets/business  (5).jpg" alt="Business 5" onclick="openGalleryModal('../assets/business  (5).jpg')" decoding="async">
+                            <img src="../assets/business  (6).jpg" alt="Business 6" onclick="openGalleryModal('../assets/business  (6).jpg')" decoding="async">
+                            <img src="../assets/business  (7).jpg" alt="Business 7" onclick="openGalleryModal('../assets/business  (7).jpg')" decoding="async">
+                            <img src="../assets/business  (9).jpg" alt="Business 9" onclick="openGalleryModal('../assets/business  (9).jpg')" decoding="async">
+                            <img src="../assets/business  ().jpg" alt="Business Empty" onclick="openGalleryModal('../assets/business  ().jpg')" decoding="async">
+                            <img src="../assets/business  (1).jpg" alt="Business 1" onclick="openGalleryModal('../assets/business  (1).jpg')" decoding="async">
+                            <img src="../assets/business  (2).jpg" alt="Business 2" onclick="openGalleryModal('../assets/business  (2).jpg')" decoding="async">
+                            <img src="../assets/business  (3).jpg" alt="Business 3" onclick="openGalleryModal('../assets/business  (3).jpg')" decoding="async">
+                            <img src="../assets/business  (4).jpg" alt="Business 4" onclick="openGalleryModal('../assets/business  (4).jpg')" decoding="async">
+                            <img src="../assets/business  (5).jpg" alt="Business 5" onclick="openGalleryModal('../assets/business  (5).jpg')" decoding="async">
+                            <img src="../assets/business  (6).jpg" alt="Business 6" onclick="openGalleryModal('../assets/business  (6).jpg')" decoding="async">
+                            <img src="../assets/business  (7).jpg" alt="Business 7" onclick="openGalleryModal('../assets/business  (7).jpg')" decoding="async">
+                            <img src="../assets/business  (9).jpg" alt="Business 9" onclick="openGalleryModal('../assets/business  (9).jpg')" decoding="async">
+                            <img src="../assets/business  ().jpg" alt="Business Empty" onclick="openGalleryModal('../assets/business  ().jpg')" decoding="async">
                         </div>
                     </div>
                 </div>
 
-
-
-
-            <!-- 제휴 문의 버튼 섹션 -->
-    <div style="text-align: center; margin: 40px 0 80px 0;">
-        <a href="./collaboration.html" style="background-color: #0052cc; color: #ffffff; padding: 18px 50px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.1rem; display: inline-block; transition: background 0.3s; box-shadow: 0 4px 12px rgba(0,82,204,0.3);">기업 및 단체 제휴 문의하기</a>
-    </div>
-
+                <div style="text-align: center; margin: 40px 0 80px 0;">
+                    <a href="./collaboration.html" style="background-color: #0052cc; color: #ffffff; padding: 18px 50px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.1rem; display: inline-block; transition: background 0.3s; box-shadow: 0 4px 12px rgba(0,82,204,0.3);">기업 및 단체 제휴 문의하기</a>
+                </div>
 
             </div>
         </div>
     </section>
 
-    <!-- 사진 확대용 인터랙티브 라이트박스 팝업 모달 -->
     <div id="galleryModal" class="image-modal" onclick="closeGalleryModal()">
         <span class="modal-close-btn">&times;</span>
         <img class="modal-image-content" id="galleryModalImg" alt="확대 전경 이미지">
-        <!-- 이미지 설명 자막 바 -->
         <div id="galleryCaption" style="color: #fff; text-align: center; margin-top: 15px; font-weight: 700; font-size: 1.1rem; text-shadow: 0 2px 4px rgba(0,0,0,0.8);"></div>
     </div>
 
@@ -410,7 +405,6 @@
         </div>
     </footer>
 
-    <!-- 모바일 메뉴 및 갤러리 뷰어 제어 통합 스크립트 -->
     <script>
         const menuToggle = document.getElementById('menuToggle');
         const mainNav = document.getElementById('main-nav');
@@ -419,7 +413,7 @@
             menuToggle.classList.toggle('open');
         });
 
-        // 💡 갤러리 팝업 활성화 함수
+        // 갤러리 팝업 활성화 함수
         function openGalleryModal(imgSrc, captionText) {
             const modal = document.getElementById('galleryModal');
             const modalImg = document.getElementById('galleryModalImg');
@@ -436,22 +430,6 @@
             modal.classList.remove('show');
         }
     </script>
-
-        
-        <!-- 반응형 스타일 추가 (about.html의 <style> 태그 안에 추가해주세요) -->
-        <style>
-            .partnership-grid {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 20px;
-                margin-top: 30px;
-            }
-            @media screen and (max-width: 768px) {
-                .partnership-grid { grid-template-columns: 1fr; }
-            }
-        </style>
-    </section>
-
 
 </body>
 </html>

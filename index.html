@@ -4,22 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>컨디셔닝 서폿 안산점 | SUPPOT</title>
-    <!-- css 폴더 내 style.css를 안정적으로 가리킵니다 -->
     <link rel="stylesheet" href="./css/style.css">
     
+    <link rel="preconnect" href="https://script.google.com">
 </head>
 <body>
 
-    <!-- 고정 상단 영역 (탑 배너 + 네비게이션) -->
     <div class="fixed-top-area">
-        <!-- 상단 파란색 슬로건 배너 -->
         <div class="top-slogan-banner">
             <div class="container text-center">
                 <span>안산 최초 스포츠 컨디셔닝 전문 센터</span>
             </div>
         </div>
 
-        <!-- 상단 네비게이션 바 -->
         <header>
             <div class="header-container">
                 <div class="logo"><a href="./index.html" style="text-decoration:none; color:#111; display:flex; align-items:center; gap:10px;"><img src="./assets/logo.jpg" alt="로고" style="height:30px;">스포츠 컨디셔닝 서폿</a></div>               
@@ -32,6 +29,7 @@
                             <li><a href="./pages/pricing.html">가격 안내</a></li>
                             <li><a href="./pages/reviews.html">후기 모음</a></li>
                             <li><a href="./pages/contact.html">문의하기</a></li>
+                            <li><a href="./pages/Journal.html">서폿 저널</a></li>
                     </ul>
                 </nav>
                 
@@ -45,7 +43,6 @@
         </header>
     </div>
 
-    <!-- 2. 히어로 섹션 (슬로건 반영) -->
     <section id="hero" class="section">
         <div class="hero-content">
             <span class="badge" style="background-color: #0052cc; color: white; margin-bottom: 20px;">ANSAN SUPPOT</span>
@@ -55,7 +52,6 @@
         </div>
     </section>
 
-    <!-- 3. 전문가 자격 요약 배너 -->
     <section id="awards" class="section-padding" style="padding: 60px 0;">
         <div class="container">
             <div class="award-banner" style="background: linear-gradient(135deg, #1a2536, #0052cc);">
@@ -67,16 +63,13 @@
         </div>
     </section>
 
-        <!-- 4. 협회 및 파트너사 로고 (이미지 1장으로 통합) -->
-    <section id="partners" class="section-padding bg-white" style="padding: 60px 0;">
+        <section id="partners" class="section-padding bg-white" style="padding: 60px 0;">
         <div class="container" style="text-align: center;">
             <h3 class="section-title" style="margin-bottom: 40px;"></h3>
-            <!-- 이미지 경로와 클래스를 다시 적용했습니다 -->
             <img src="assets/partners-logo.jpg" class="partners-image" alt="파트너사">
         </div>
     </section>
 
-    <!-- 5. 4대 핵심 가치 안내 (그리드 레이아웃 보강) -->
     <section id="certification" class="section-padding">
         <div class="container">
             <h2 class="section-title">서폿의 4가지 맞춤 솔루션</h2>
@@ -107,7 +100,6 @@
         </div>
     </section>
 
-    <!-- 6. 안산 최초 비주얼 강조 영역 -->
     <section id="leader-vision" class="section-padding bg-light" style="padding: 0 !important; margin: 0 !important; width: 100vw !important; max-width: 100vw !important; position: relative; left: 50%; transform: translateX(-50%); overflow: hidden;">
         
         <div class="text-center" style="width: 100%; padding: 0; margin: 0;">
@@ -173,7 +165,6 @@
     </section>
 
 
-    <!-- 7. 하단 푸터 -->
     <footer>
         <div class="container">
             <p>&copy; 2026 컨디셔닝 서폿(SUPPOT) 안산점. All Rights Reserved.</p>
@@ -181,7 +172,6 @@
         </div>
     </footer>
 
-    <!-- 모바일 햄버거 메뉴 작동 스크립트 -->
     <script>
         const menuToggle = document.getElementById('menuToggle');
         const mainNav = document.getElementById('main-nav');
@@ -189,6 +179,31 @@
         menuToggle.addEventListener('click', () => {
             mainNav.classList.toggle('active');
             menuToggle.classList.toggle('open');
+        });
+    </script>
+
+    <script>
+        window.addEventListener('load', () => {
+            const GAS_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbys-oOmJWoKhijmanaovdUyBiVnrce0Cv-4gOP3koG4ezjIll0w50ektdkfP-rFjdQL4w/exec';
+            
+            const prefetchJournalData = async () => {
+                try {
+                    const response = await fetch(GAS_BACKEND_URL + '?t=' + new Date().getTime());
+                    const jsonData = await response.json();
+                    
+                    if (jsonData.status === 'success') {
+                        localStorage.setItem('suppot_journal_cache', JSON.stringify(jsonData.data));
+                    }
+                } catch (error) {
+                    console.log('저널 사전 로딩(Prefetch)을 건너뜁니다.', error);
+                }
+            };
+
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(prefetchJournalData);
+            } else {
+                setTimeout(prefetchJournalData, 2000);
+            }
         });
     </script>
 
