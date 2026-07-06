@@ -201,7 +201,7 @@
     <div id="archive-modal" class="fixed inset-0 bg-black bg-opacity-80 z-40 justify-center items-center p-4 backdrop-blur-md"><div class="bg-[#f0f2f5] w-full max-w-2xl max-h-full overflow-y-auto relative rounded p-8"><button onclick="closeModal('archive-modal')" class="absolute top-4 right-6 text-3xl font-bold">&times;</button><h2 class="font-english text-4xl font-black text-center mb-8">Select Issue</h2><div id="archive-list" class="flex flex-col gap-6"></div></div></div>
 
     <script>
-        const GAS_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbys-oOmJWoKhijmanaovdUyBiVnrce0Cv-4gOP3koG4ezjIll0w50ektdkfP-rFjdQL4w/exec';
+        const GAS_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxoJY6mVT1VkcF68Vw_cRC5zvCLl8j-JWnZAIOpW0htzx06Vgh5bEFiTTznqfPUVN5GkA/exec';
         let allArticles = [];
         let availableIssues = [];
         let currentSelectedIssue = '';
@@ -217,7 +217,7 @@
                     id: index, title: item.title, link: item.link, date: item.date,
                     imgSrc: item.image, excerpt: item.summary
                 }));
-                processData(); 
+                processData();  
             }
 
             try {
