@@ -6,7 +6,7 @@
     <title>서폿 소개 | 컨디셔닝 서폿</title>
     <link rel="stylesheet" href="../css/style.css">
     
-    <link rel="preload" href="../assets/logo.jpg" as="image">
+    <link rel="preload" href="../assets/logo.webp" as="image">
 
     <style>
         /* 시설 갤러리 전용 프리미엄 그리드 스타일 */
@@ -198,7 +198,7 @@
         </div>
         <header>
             <div class="header-container">
-                <div class="logo"><a href="../index.html" style="text-decoration:none; color:#111; display:flex; align-items:center; gap:10px;"><img src="../assets/logo.jpg" alt="로고" style="height:30px;">스포츠 컨디셔닝 서폿</a></div>                
+                <div class="logo"><a href="../index.html" style="text-decoration:none; color:#111; display:flex; align-items:center; gap:10px;"><img src="../assets/logo.webp" alt="로고" style="height:30px;">스포츠 컨디셔닝 서폿</a></div>                
                 <nav id="main-nav">
                     <ul>
                         <li><a href="../index.html">Home</a></li>
@@ -206,6 +206,7 @@
                         <li><a href="./coach.html">코치 소개</a></li>
                         <li><a href="./pricing.html">가격 안내</a></li>
                         <li><a href="./reviews.html">후기 모음</a></li>
+                        <li><a href="./academy.html">아카데미</a></li>
                         <li><a href="./contact.html">문의하기</a></li>
                         <li><a href="./Journal.html">서폿 저널</a></li>
                     </ul>
@@ -265,9 +266,10 @@
             
             <div class="facility-grid">
                 
-                <div class="facility-card" onclick="openGalleryModal('../assets/center (2).jpg')">
+                <!-- 💡 [최적화 3] 메인에서 Prefetch 해둔 첫 2장은 lazy를 빼서 0초 렌더링 유지 -->
+                <div class="facility-card" onclick="openGalleryModal('../assets/center (2).webp')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (2).jpg" alt="프라이빗 케어 룸 A" loading="lazy" decoding="async">
+                        <img src="../assets/center (2).webp" alt="프라이빗 케어 룸 A" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>프라이빗 케어 룸 (A)</h4>
@@ -275,9 +277,9 @@
                     </div>
                 </div>
 
-                <div class="facility-card" onclick="openGalleryModal('../assets/center (1).jpg')">
+                <div class="facility-card" onclick="openGalleryModal('../assets/center (1).webp')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (1).jpg" alt="프라이빗 케어 룸 B" loading="lazy" decoding="async">
+                        <img src="../assets/center (1).webp" alt="프라이빗 케어 룸 B" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>프라이빗 케어 룸 (B)</h4>
@@ -285,9 +287,10 @@
                     </div>
                 </div>
 
-                <div class="facility-card" onclick="openGalleryModal('../assets/center (3).jpg')">
+                <!-- 💡 이 아래부터는 스크롤 성능 유지를 위해 loading="lazy" 그대로 유지 -->
+                <div class="facility-card" onclick="openGalleryModal('../assets/center (3).webp')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (3).jpg" alt="프라이빗 케어 룸 C" loading="lazy" decoding="async">
+                        <img src="../assets/center (3).webp" alt="프라이빗 케어 룸 C" loading="lazy" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>프라이빗 케어 룸 (C)</h4>
@@ -295,9 +298,9 @@
                     </div>
                 </div>
 
-                <div class="facility-card" onclick="openGalleryModal('../assets/center (4).jpg')">
+                <div class="facility-card" onclick="openGalleryModal('../assets/center (4).webp')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (4).jpg" alt="컨디셔닝 무브먼트 트레이닝 존 A" loading="lazy" decoding="async">
+                        <img src="../assets/center (4).webp" alt="컨디셔닝 무브먼트 트레이닝 존 A" loading="lazy" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>컨디셔닝 무브먼트 트레이닝 존 (A)</h4>
@@ -305,9 +308,9 @@
                     </div>
                 </div>
 
-                <div class="facility-card" onclick="openGalleryModal('../assets/center (5).jpg')">
+                <div class="facility-card" onclick="openGalleryModal('../assets/center (5).webp')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (5).jpg" alt="컨디셔닝 무브먼트 트레이닝 존 B" loading="lazy" decoding="async">
+                        <img src="../assets/center (5).webp" alt="컨디셔닝 무브먼트 트레이닝 존 B" loading="lazy" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>컨디셔닝 무브먼트 트레이닝 존 (B)</h4>
@@ -315,9 +318,9 @@
                     </div>
                 </div>
 
-                <div class="facility-card" onclick="openGalleryModal('../assets/center (6).jpg')">
+                <div class="facility-card" onclick="openGalleryModal('../assets/center (6).webp')">
                     <div class="facility-img-wrapper">
-                        <img src="../assets/center (6).jpg" alt="컨설팅 라운지 및 로비 리셉션" loading="lazy" decoding="async">
+                        <img src="../assets/center (6).webp" alt="컨설팅 라운지 및 로비 리셉션" loading="lazy" decoding="async">
                     </div>
                     <div class="facility-info">
                         <h4>컨설팅 라운지 & 리셉션</h4>
@@ -343,14 +346,14 @@
                     
                     <div class="marquee-container">
                         <div class="marquee-track">
-                            <img src="../assets/center (4).jpg" alt="Study Pic 1" onclick="openGalleryModal('../assets/center (4).jpg')" decoding="async">
-                            <img src="../assets/center (5).jpg" alt="Study Pic 2" onclick="openGalleryModal('../assets/center (5).jpg')" decoding="async">
-                            <img src="../assets/center (6).jpg" alt="Study Pic 3" onclick="openGalleryModal('../assets/center (6).jpg')" decoding="async">
-                            <img src="../assets/center (1).jpg" alt="Study Pic 4" onclick="openGalleryModal('../assets/center (1).jpg')" decoding="async">
-                            <img src="../assets/center (4).jpg" alt="Study Pic 1 duplicated" onclick="openGalleryModal('../assets/center (4).jpg')" decoding="async">
-                            <img src="../assets/center (5).jpg" alt="Study Pic 2 duplicated" onclick="openGalleryModal('../assets/center (5).jpg')" decoding="async">
-                            <img src="../assets/center (6).jpg" alt="Study Pic 3 duplicated" onclick="openGalleryModal('../assets/center (6).jpg')" decoding="async">
-                            <img src="../assets/center (1).jpg" alt="Study Pic 4 duplicated" onclick="openGalleryModal('../assets/center (1).jpg')" decoding="async">
+                            <img src="../assets/center (4).webp" alt="Study Pic 1" onclick="openGalleryModal('../assets/center (4).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/center (5).webp" alt="Study Pic 2" onclick="openGalleryModal('../assets/center (5).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/center (6).webp" alt="Study Pic 3" onclick="openGalleryModal('../assets/center (6).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/center (1).webp" alt="Study Pic 4" onclick="openGalleryModal('../assets/center (1).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/center (4).webp" alt="Study Pic 1 duplicated" onclick="openGalleryModal('../assets/center (4).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/center (5).webp" alt="Study Pic 2 duplicated" onclick="openGalleryModal('../assets/center (5).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/center (6).webp" alt="Study Pic 3 duplicated" onclick="openGalleryModal('../assets/center (6).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/center (1).webp" alt="Study Pic 4 duplicated" onclick="openGalleryModal('../assets/center (1).webp')" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
@@ -363,30 +366,30 @@
                     
                     <div class="marquee-container">
                         <div class="marquee-track">
-                            <img src="../assets/business  (1).jpg" alt="Business 1" onclick="openGalleryModal('../assets/business  (1).jpg')" decoding="async">
-                            <img src="../assets/business  (2).jpg" alt="Business 2" onclick="openGalleryModal('../assets/business  (2).jpg')" decoding="async">
-                            <img src="../assets/business  (3).jpg" alt="Business 3" onclick="openGalleryModal('../assets/business  (3).jpg')" decoding="async">
-                            <img src="../assets/business  (4).jpg" alt="Business 4" onclick="openGalleryModal('../assets/business  (4).jpg')" decoding="async">
-                            <img src="../assets/business  (5).jpg" alt="Business 5" onclick="openGalleryModal('../assets/business  (5).jpg')" decoding="async">
-                            <img src="../assets/business  (6).jpg" alt="Business 6" onclick="openGalleryModal('../assets/business  (6).jpg')" decoding="async">
-                            <img src="../assets/business  (7).jpg" alt="Business 7" onclick="openGalleryModal('../assets/business  (7).jpg')" decoding="async">
-                            <img src="../assets/business  (9).jpg" alt="Business 9" onclick="openGalleryModal('../assets/business  (9).jpg')" decoding="async">
-                            <img src="../assets/business  ().jpg" alt="Business Empty" onclick="openGalleryModal('../assets/business  ().jpg')" decoding="async">
-                            <img src="../assets/business  (1).jpg" alt="Business 1" onclick="openGalleryModal('../assets/business  (1).jpg')" decoding="async">
-                            <img src="../assets/business  (2).jpg" alt="Business 2" onclick="openGalleryModal('../assets/business  (2).jpg')" decoding="async">
-                            <img src="../assets/business  (3).jpg" alt="Business 3" onclick="openGalleryModal('../assets/business  (3).jpg')" decoding="async">
-                            <img src="../assets/business  (4).jpg" alt="Business 4" onclick="openGalleryModal('../assets/business  (4).jpg')" decoding="async">
-                            <img src="../assets/business  (5).jpg" alt="Business 5" onclick="openGalleryModal('../assets/business  (5).jpg')" decoding="async">
-                            <img src="../assets/business  (6).jpg" alt="Business 6" onclick="openGalleryModal('../assets/business  (6).jpg')" decoding="async">
-                            <img src="../assets/business  (7).jpg" alt="Business 7" onclick="openGalleryModal('../assets/business  (7).jpg')" decoding="async">
-                            <img src="../assets/business  (9).jpg" alt="Business 9" onclick="openGalleryModal('../assets/business  (9).jpg')" decoding="async">
-                            <img src="../assets/business  ().jpg" alt="Business Empty" onclick="openGalleryModal('../assets/business  ().jpg')" decoding="async">
+                            <img src="../assets/business  (1).webp" alt="Business 1" onclick="openGalleryModal('../assets/business  (1).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (2).webp" alt="Business 2" onclick="openGalleryModal('../assets/business  (2).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (3).webp" alt="Business 3" onclick="openGalleryModal('../assets/business  (3).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (4).webp" alt="Business 4" onclick="openGalleryModal('../assets/business  (4).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (5).webp" alt="Business 5" onclick="openGalleryModal('../assets/business  (5).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (6).webp" alt="Business 6" onclick="openGalleryModal('../assets/business  (6).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (7).webp" alt="Business 7" onclick="openGalleryModal('../assets/business  (7).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (9).webp" alt="Business 9" onclick="openGalleryModal('../assets/business  (9).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  ().webp" alt="Business Empty" onclick="openGalleryModal('../assets/business  ().webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (1).webp" alt="Business 1" onclick="openGalleryModal('../assets/business  (1).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (2).webp" alt="Business 2" onclick="openGalleryModal('../assets/business  (2).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (3).webp" alt="Business 3" onclick="openGalleryModal('../assets/business  (3).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (4).webp" alt="Business 4" onclick="openGalleryModal('../assets/business  (4).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (5).webp" alt="Business 5" onclick="openGalleryModal('../assets/business  (5).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (6).webp" alt="Business 6" onclick="openGalleryModal('../assets/business  (6).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (7).webp" alt="Business 7" onclick="openGalleryModal('../assets/business  (7).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  (9).webp" alt="Business 9" onclick="openGalleryModal('../assets/business  (9).webp')" loading="lazy" decoding="async">
+                            <img src="../assets/business  ().webp" alt="Business Empty" onclick="openGalleryModal('../assets/business  ().webp')" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
 
                 <div style="text-align: center; margin: 40px 0 80px 0;">
-                    <a href="./collaboration.html" style="background-color: #0052cc; color: #ffffff; padding: 18px 50px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.1rem; display: inline-block; transition: background 0.3s; box-shadow: 0 4px 12px rgba(0,82,204,0.3);">기업 및 단체 제휴 문의하기</a>
+                    <a href="https://forms.gle/He8fv86Y6pEE51ey9" style="background-color: #0052cc; color: #ffffff; padding: 18px 50px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.1rem; display: inline-block; transition: background 0.3s; box-shadow: 0 4px 12px rgba(0,82,204,0.3);">기업 및 단체 제휴 문의하기</a>
                 </div>
 
             </div>

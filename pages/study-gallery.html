@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스터디 및 교육 아카이브 | 컨디셔닝 서폿</title>
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* 프리미엄 비대칭 갤러리 (매거진 스타일) */
+        .premium-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4열 배치 */
+            grid-auto-rows: 280px; /* 기본 세로 높이 */
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #f1f5f9;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            box-shadow: 0 10px 30px rgba(0, 82, 204, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08); /* 마우스 올렸을 때 화보처럼 부드럽게 확대 */
+        }
+
+        /* 💡 비대칭을 만드는 핵심 클래스들 */
+        .span-2x2 { grid-column: span 2; grid-row: span 2; } /* 가로 2칸, 세로 2칸 (가장 큰 메인 사진) */
+        .span-2x1 { grid-column: span 2; grid-row: span 1; } /* 가로 2칸, 세로 1칸 (가로로 긴 사진) */
+        .span-1x2 { grid-column: span 1; grid-row: span 2; } /* 가로 1칸, 세로 2칸 (세로로 긴 사진) */
+
+        /* 마우스 오버 시 나타나는 검은색 그라데이션 및 캡션 */
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+            padding: 30px 20px 20px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        /* 반응형 (태블릿 및 모바일) */
+        @media screen and (max-width: 992px) {
+            .premium-gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 240px; }
+            .span-2x2 { grid-column: span 2; grid-row: span 2; }
+            .span-2x1 { grid-column: span 2; grid-row: span 1; }
+            .span-1x2 { grid-column: span 1; grid-row: span 2; }
+        }
+
+        @media screen and (max-width: 600px) {
+            .premium-gallery { grid-template-columns: 1fr; grid-auto-rows: 250px; }
+            /* 모바일에서는 비대칭을 풀고 세로로 1열 정렬하여 가독성 확보 */
+            .span-2x2, .span-2x1, .span-1x2 { grid-column: span 1; grid-row: span 1; }
+        }
+
+        /* 갤러리 모달 팝업 스타일 (재사용) */
+        .image-modal {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            display: none;
+            justify-content: center; align-items: center; flex-direction: column;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .image-modal.show { display: flex; opacity: 1; }
+        .modal-image-content { max-width: 90%; max-height: 80vh; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .modal-close-btn { position: absolute; top: 30px; right: 40px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body class="about-page">
+
+    <!-- 상단 네비게이션 -->
+    <div class="fixed-top-area">
+        <header>
+            <div class="header-container">
+                <div class="logo"><a href="../index.html" style="text-decoration:none; color:#111; display:flex; align-items:center; gap:10px;"><img src="../assets/logo.webp" alt="로고" style="height:30px;">스포츠 컨디셔닝 서폿</a></div>                
+                <nav id="main-nav">
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="./about.html" class="active">서폿 소개</a></li>
+                        <li><a href="./coach.html">코치 소개</a></li>
+                        <li><a href="./pricing.html">가격 안내</a></li>
+                        <li><a href="./reviews.html">후기 모음</a></li>
+                        <li><a href="./contact.html">문의하기</a></li>
+                        <li><a href="./Journal.html">서폿 저널</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+    </div>
+
+    <!-- 여백 보정용 -->
+    <div style="height: 100px;"></div>
+
+    <main class="container" style="padding: 40px 20px 80px;">
+        
+        <div style="text-align: center; margin-bottom: 50px;">
+            <span class="badge" style="background-color: #0052cc; color: white; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;">ARCHIVE</span>
+            <h2 style="font-size: 2.8rem; font-weight: 900; margin-top: 15px; margin-bottom: 15px;">스터디 및 교육 아카이브</h2>
+            <p style="font-size: 1.1rem; color: #64748b; line-height: 1.6;">
+                가장 최신의 스포츠의과학 에비던스를 현장에 적용하기 위한<br>컨디셔닝 무브먼트 연구 모임 기록입니다.
+            </p>
+        </div>
+
+        <!-- 💡 비대칭 프리미엄 갤러리 영역 -->
+        <div class="premium-gallery">
+            
+            <!-- 1. 가장 큰 메인 하이라이트 사진 (span-2x2) : 화면에 즉시 로딩 -->
+            <div class="gallery-item span-2x2" onclick="openGalleryModal('../assets/center (4).webp', '서폿 연합 스터디 1회차 메인')">
+                <img src="../assets/center (4).webp" alt="스터디 1" decoding="async">
+                <div class="gallery-overlay">
+                    <h4>서폿 연합 스터디 1회차</h4>
+                    <span style="font-size: 0.85rem; opacity: 0.8;">하지 상단부 패시브 스트레칭과 테이핑</span>
+                </div>
+            </div>
+
+            <!-- 2. 일반 크기 사진 2개 -->
+            <div class="gallery-item" onclick="openGalleryModal('../assets/center (5).webp', '실습 진행 모습')">
+                <img src="../assets/center (5).webp" alt="스터디 2" decoding="async">
+            </div>
+            <div class="gallery-item" onclick="openGalleryModal('../assets/center (6).webp', '이론 교육')">
+                <img src="../assets/center (6).webp" alt="스터디 3" decoding="async">
+            </div>
+
+            <!-- 3. 가로로 넓은 사진 (span-2x1) -->
+            <div class="gallery-item span-2x1" onclick="openGalleryModal('../assets/center (1).webp', '단체 워크샵 현장')">
+                <!-- 💡 [성능 최적화] 하단으로 내려가는 사진부터는 lazy 적용 -->
+                <img src="../assets/center (1).webp" alt="스터디 4" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <h4>기능해부학 단체 워크샵</h4>
+                </div>
+            </div>
+
+            <!-- 4. 세로로 긴 사진 (span-1x2) -->
+            <div class="gallery-item span-1x2" onclick="openGalleryModal('../assets/center (2).webp', '1:1 자세 교정 실습')">
+                <img src="../assets/center (2).webp" alt="스터디 5" loading="lazy" decoding="async">
+            </div>
+
+            <!-- 5. 일반 크기 사진들 -->
+            <div class="gallery-item" onclick="openGalleryModal('../assets/center (3).webp', '케어 시연')">
+                <img src="../assets/center (3).webp" alt="스터디 6" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-item" onclick="openGalleryModal('../assets/business  (1).webp', '스태프 훈련')">
+                <img src="../assets/business  (1).webp" alt="스터디 7" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-item span-2x1" onclick="openGalleryModal('../assets/business  (2).webp', '외부 초청 강연')">
+                <img src="../assets/business  (2).webp" alt="스터디 8" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <h4>외부 강사 초청 특별 강연</h4>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 💡 페이징 / 사진 더보기 버튼 영역 -->
+        <div style="text-align: center; margin-top: 60px;">
+            <button class="btn-main" style="background-color: #1a2536; color: white; padding: 15px 40px; border-radius: 30px; font-weight: 700; border: none; cursor: pointer; transition: background 0.3s; font-size: 1.05rem;">
+                사진 더보기 ＋
+            </button>
+            <p style="margin-top: 15px; color: #94a3b8; font-size: 0.9rem;">1 / 5 페이지</p>
+        </div>
+
+    </main>
+
+    <!-- 모달 팝업 -->
+    <div id="galleryModal" class="image-modal" onclick="closeGalleryModal()">
+        <span class="modal-close-btn">&times;</span>
+        <img class="modal-image-content" id="galleryModalImg" alt="확대 전경 이미지">
+        <div id="galleryCaption" style="color: #fff; text-align: center; margin-top: 15px; font-weight: 700; font-size: 1.1rem; text-shadow: 0 2px 4px rgba(0,0,0,0.8);"></div>
+    </div>
+
+    <!-- 하단 푸터 -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 컨디셔닝 서폿(SUPPOT) 안산점. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 갤러리 팝업 스크립트
+        function openGalleryModal(imgSrc, captionText) {
+            const modal = document.getElementById('galleryModal');
+            const modalImg = document.getElementById('galleryModalImg');
+            const caption = document.getElementById('galleryCaption');
+            
+            modal.classList.add('show');
+            modalImg.src = imgSrc;
+            caption.innerText = captionText || "";
+        }
+
+        function closeGalleryModal() {
+            document.getElementById('galleryModal').classList.remove('show');
+        }
+    </script>
+</body>
+</html>

@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="./css/style.css">
     
     <link rel="preconnect" href="https://script.google.com">
+
+    <!-- 💡 [최적화 1] 서폿 소개 페이지 진입 시 즉시 보여줄 핵심 이미지 2장 사전 다운로드 -->
+    <link rel="prefetch" href="./assets/center (2).webp" as="image">
+    <link rel="prefetch" href="./assets/center (1).webp" as="image">
 </head>
 <body>
 
@@ -28,6 +32,7 @@
                             <li><a href="./pages/coach.html">코치 소개</a></li>
                             <li><a href="./pages/pricing.html">가격 안내</a></li>
                             <li><a href="./pages/reviews.html">후기 모음</a></li>
+                            <li><a href="./pages/academy.html">아카데미</a></li>
                             <li><a href="./pages/contact.html">문의하기</a></li>
                             <li><a href="./pages/Journal.html">서폿 저널</a></li>
                     </ul>
@@ -207,5 +212,29 @@
         });
     </script>
 
+    <!-- 💡 [최적화 2] 마우스 오버 기반 스마트 반응 로드 (Hover Preload) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // '서폿 소개' 메뉴의 링크 요소 선택
+            const aboutMenuLink = document.querySelector('a[href="./pages/about.html"]'); 
+            
+            if (aboutMenuLink) {
+                aboutMenuLink.addEventListener('mouseenter', () => {
+                    // 메인 화면에서 미리 안 가져온 나머지 무거운 이미지들을 백그라운드에서 다운로드
+                    const imagesToPreload = [
+                        './assets/center (3).webp',
+                        './assets/center (4).webp',
+                        './assets/center (5).webp',
+                        './assets/center (6).webp'
+                    ];
+
+                    imagesToPreload.forEach(src => {
+                        const img = new Image();
+                        img.src = src; 
+                    });
+                }, { once: true }); // 네트워크 낭비 방지를 위해 1회만 동작
+            }
+        });
+    </script>
 </body>
 </html>
