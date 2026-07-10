@@ -228,14 +228,12 @@
                 if (jsonData.status === 'success') {
                     localStorage.setItem('suppot_journal_cache', JSON.stringify(jsonData.data));
                     
-                    // 캐시가 없었던 최초 접속일 경우에만 화면 새로 렌더링
-                    if (!cachedData) {
-                        allArticles = jsonData.data.map((item, index) => ({
-                            id: index, title: item.title, link: item.link, date: item.date,
-                            imgSrc: item.image, excerpt: item.summary
-                        }));
-                        processData();
-                    }
+                    // 핵심 수정: 캐시 유무에 상관없이 서버에서 최신 데이터를 가져오면 화면을 새롭게 갱신합니다.
+                    allArticles = jsonData.data.map((item, index) => ({
+                        id: index, title: item.title, link: item.link, date: item.date,
+                        imgSrc: item.image, excerpt: item.summary
+                    }));
+                    processData();
                 }
             } catch (error) { 
                 if (!cachedData) {
