@@ -1,0 +1,13 @@
+<script>if(window.location.href.indexOf('category/테스트') !== -1) { window.location.href = 'https://www.naver.com/'; }</script>
+
+
+<script>
+    // 1. 현재 접속한 주소의 외계어(인코딩)를 한글로 정상 변환
+    var currentUrl = decodeURI(window.location.href);
+
+    // 2. 카테고리 주소에 '스터디'가 포함되어 있다면 강제 이동
+    if (currentUrl.indexOf('/category/테스트') !== -1) {
+        // 뒤로가기를 눌러도 다시 블로그로 못 오게 replace 사용
+        window.location.replace('https://www.naver.com/pages/study-gallery.html'); 
+    }
+</script>
