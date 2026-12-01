@@ -50,7 +50,10 @@
             .about-intro { grid-template-columns: 1fr; gap: 32px; }
         }
         @media screen and (max-width: 600px) {
-            .facility-grid { grid-template-columns: 1fr; }
+            .facility-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+            .facility-info { padding: 12px 12px 14px; }
+            .facility-title { font-size: 0.92rem; margin-bottom: 4px; }
+            .facility-desc { font-size: 0.78rem; line-height: 1.45; }
             .scope-item-premium { padding: 24px 20px; }
             .marquee-track img { height: 100px; }
             .about-intro h2 { font-size: 1.5rem; }

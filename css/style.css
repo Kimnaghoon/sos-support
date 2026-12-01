@@ -650,3 +650,102 @@ footer p { margin-bottom: 8px; }
   .logo-link { overflow: hidden; text-overflow: ellipsis; }
   .btn-top-accent { padding: 6px 10px; }
 }
+
+/* ==========================================================================
+   모바일 재구성 (2026-12-01)
+   - 데스크탑은 그대로 두고 600px 이하에서만 적용
+   - 긴 세로 카드 목록 → 옆으로 넘기는 카드 / 아이콘 왼쪽 목록 / 2열 그리드
+   ========================================================================== */
+.br-mo { display: none; }
+.swipe-hint { display: none; }
+
+@media screen and (max-width: 600px) {
+  .br-mo { display: inline; }
+  body { -webkit-text-size-adjust: 100%; }
+
+  /* 섹션 리듬 */
+  .section-padding { padding: 44px 0; }
+  .section-title { font-size: 1.35rem; line-height: 1.4; margin-bottom: 20px; }
+  .section-sub { margin: -8px auto 22px; }
+
+  /* 홈 히어로 */
+  #hero { padding: calc(var(--header-h) + 36px) 20px 40px; }
+  #hero .badge { margin-bottom: 14px; }
+  .hero-content h1 { font-size: 1.6rem; line-height: 1.42; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .hero-content p { font-size: 0.98rem; margin-bottom: 22px; }
+
+  /* 옆으로 넘기는 카드 (대상별 카드, 현장 사진) */
+  .target-grid, .trust-grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -20px;
+    padding: 4px 20px 10px;
+    scrollbar-width: none;
+  }
+  .target-grid::-webkit-scrollbar, .trust-grid::-webkit-scrollbar { display: none; }
+  .target-grid > *, .trust-grid > * { flex: 0 0 84%; scroll-snap-align: center; }
+  .target-card { padding: 22px 20px; }
+  .swipe-hint { display: block; text-align: right; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-top: 6px; }
+
+  /* 홈 4가지 솔루션: 아이콘 왼쪽 목록형 */
+  .solution-grid { gap: 10px; }
+  .solution-card {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 14px;
+    align-items: start;
+    text-align: left;
+    padding: 18px 16px;
+  }
+  .solution-icon { grid-row: span 2; font-size: 1.7rem; margin: 2px 0 0; text-align: center; }
+  .solution-card h3 { font-size: 1rem; margin-bottom: 4px; }
+  .solution-card p { font-size: 0.86rem; }
+
+  /* 상담 안내(/start): 이유·진행 과정 압축 */
+  .reason-grid { gap: 10px; }
+  .reason-card { padding: 20px 18px; }
+  .reason-num { display: inline; font-size: 1.05rem; margin-right: 6px; }
+  .reason-card h3 { display: inline; font-size: 1.05rem; }
+  .reason-card p { margin-top: 8px; font-size: 0.92rem; }
+
+  .step-list { gap: 0; position: relative; }
+  .step-list li {
+    flex-direction: row;
+    gap: 14px;
+    padding: 0 0 22px;
+    background: none;
+    border: none;
+    border-radius: 0;
+    position: relative;
+  }
+  .step-list li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 38px; bottom: 4px; width: 2px; background: #dbe3ee; }
+  .step-num { flex-shrink: 0; width: 36px; height: 36px; font-size: 0.95rem; }
+  .step-list h3 { font-size: 1rem; margin-bottom: 2px; }
+  .step-list p { font-size: 0.9rem; }
+
+  .lp-price-grid { gap: 10px; }
+  .lp-price-card { padding: 16px; text-align: left; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "title price" "desc desc"; align-items: baseline; column-gap: 10px; row-gap: 4px; }
+  .lp-price-card h3 { grid-area: title; font-size: 1rem; }
+  .lp-price { grid-area: price; font-size: 1.08rem; margin: 0; text-align: right; white-space: nowrap; }
+  .lp-price small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .lp-price-card p:last-child { grid-area: desc; font-size: 0.82rem; }
+  .cred-list { gap: 6px; margin: 22px 0 14px; }
+  .cred-list li { font-size: 0.8rem; padding: 6px 12px; }
+
+  /* 코치: 포스터 2열 (누르면 크게 보기) */
+  .coach-section .coach-image-grid,
+  .coach-page .coach-image-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .coach-image-card { max-width: none; border-radius: 10px; }
+  .coach-poster-placeholder h3 { font-size: 1rem; }
+  .coach-poster-placeholder p { font-size: 0.78rem; }
+
+  /* 가격 카드 간격 */
+  .price-card { padding: 20px 16px; }
+
+  /* 하단 고정 상담 바와 겹치지 않게 */
+  footer { padding-bottom: calc(30px + var(--cta-h)); }
+  body.has-cta-bar { padding-bottom: 0; }
+}
