@@ -9,7 +9,7 @@ window.SUPPOT_CHANNELS = {
   // 2순위: 네이버 예약
   naver: 'https://map.naver.com/p/search/%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF/place/1297992851?placePath=/ticket?bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&from=map&fromPanelNum=2&timestamp=202606231609&locale=ko&svcName=map_pcv5&searchText=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&entry=pll&fromNxList=true&filterType=%EC%97%85%EC%B2%B4&bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&searchType=place&c=13.53,0,0,0,dh',
   // 3순위: 인스타그램 DM (예: 'https://ig.me/m/계정아이디')
-  instagram: 'https://ig.me/m/sos_hoon.coach'
+  instagram: 'https://ig.me/m/sos_support'
 };
 
 (function () {

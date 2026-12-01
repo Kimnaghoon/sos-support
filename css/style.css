@@ -409,7 +409,7 @@ a.target-card:hover { transform: translateY(-4px); border-color: var(--primary);
 .reviews-section {
   position: relative;
   padding: 100px 0 130px;
-  background-image: url('/assets/img/review-bg.webp');
+  /* 배경 이미지 제거 (후기 페이지 개편) */
   background-size: 100% auto;
   background-repeat: repeat-y;
   animation: scrollBackgroundUp 200s linear infinite;
