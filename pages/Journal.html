@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SUPPORT SPORTS SCIENCE JOURNAL</title>
+    <title>SUPPORT SPORTS SCIENCE JOURNAL | 서폿 저널</title>
+    <meta name="description" content="스포츠 컨디셔닝 서폿이 매달 정리하는 스포츠의과학 저널. 운동, 컨디셔닝, 부상 예방에 관한 글을 모았습니다.">
+    <link rel="canonical" href="https://sos-support.netlify.app/pages/journal">
+    <link rel="icon" href="/assets/img/logo-192.webp" type="image/webp">
     
     <link rel="preconnect" href="https://script.google.com">
     
@@ -155,7 +158,9 @@
     <div id="side-nav" class="fixed inset-0 bg-black bg-opacity-95 z-50 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center backdrop-blur-md">
         <button onclick="toggleNav()" class="absolute top-8 right-8 text-white text-5xl">&times;</button>
         <nav class="flex flex-col items-center gap-8 text-2xl md:text-4xl font-bold font-english">
-            <a href="../index.html" class="text-white hover:text-gray-400">Return to SUPPORT Home</a>
+            <a href="/" class="text-white hover:text-gray-400">Return to SUPPORT Home</a>
+            <a href="/pages/academy" class="text-white hover:text-gray-400">SUPPORT Academy</a>
+            <a href="/pages/contact" class="text-white hover:text-gray-400">Contact</a>
             <a href="https://malin92.tistory.com/" target="_blank" class="text-white hover:text-gray-400">Tistory Blog</a>
         </nav>
     </div>
@@ -281,7 +286,7 @@
         function buildArticleColumnHTML(articlesToRender) {
             let html = '';
             let remaining = [...articlesToRender];
-            const fallbackImg = "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000";
+            const fallbackImg = "/assets/img/center-6-sm.webp";
 
             if(remaining.length > 0) {
                 const h = remaining.shift();
@@ -302,7 +307,7 @@
                         const m = remaining.shift(); 
                         return `
                             <article class="md:col-span-9 cursor-pointer flex flex-col md:flex-row gap-6 pl-2" onclick="openModal('article-modal', ${m.id})">
-                                <img src="${m.imgSrc || fallbackImg}" class="w-full md:w-1/2 h-80 object-cover grayscale hover:grayscale-0 transition">
+                                <img src="${m.imgSrc || fallbackImg}" class="w-full md:w-1/2 h-80 object-cover grayscale hover:grayscale-0 transition" loading="lazy" decoding="async">
                                 <div class="flex-1 flex flex-col justify-center">
                                     <h2 class="text-4xl font-black mb-4">${m.title}</h2>
                                     <p class="text-lg text-gray-600 line-clamp-4">${m.excerpt || ''}</p>
@@ -311,8 +316,8 @@
                     })() : ''}
                 </div>`;
             }
-            for(let i=0; i<2; i++){ if(remaining.length > 0) html += `<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">${remaining.splice(0,3).map(s => `<article class="cursor-pointer" onclick="openModal('article-modal', ${s.id})"><img src="${s.imgSrc || fallbackImg}" class="w-full h-48 object-cover mb-4 grayscale hover:grayscale-0"><h3 class="text-lg font-bold">${s.title}</h3></article>`).join('')}</div>`; }
-            if(remaining.length > 0) html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 pt-8 border-t-2 border-black">${remaining.map(l => `<article class="cursor-pointer flex gap-4 border-b pb-4" onclick="openModal('article-modal', ${l.id})"><img src="${l.imgSrc || fallbackImg}" class="w-24 h-24 object-cover grayscale"><h3>${l.title}</h3></article>`).join('')}</div>`;
+            for(let i=0; i<2; i++){ if(remaining.length > 0) html += `<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">${remaining.splice(0,3).map(s => `<article class="cursor-pointer" onclick="openModal('article-modal', ${s.id})"><img src="${s.imgSrc || fallbackImg}" class="w-full h-48 object-cover mb-4 grayscale hover:grayscale-0" loading="lazy" decoding="async"><h3 class="text-lg font-bold">${s.title}</h3></article>`).join('')}</div>`; }
+            if(remaining.length > 0) html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 pt-8 border-t-2 border-black">${remaining.map(l => `<article class="cursor-pointer flex gap-4 border-b pb-4" onclick="openModal('article-modal', ${l.id})"><img src="${l.imgSrc || fallbackImg}" class="w-24 h-24 object-cover grayscale" loading="lazy" decoding="async"><h3>${l.title}</h3></article>`).join('')}</div>`;
 
             return html;
         }

@@ -3,88 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>문의하기 | 컨디셔닝 서폿</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <title>문의·오시는 길 | 스포츠 컨디셔닝 서폿 안산점</title>
+    <meta name="description" content="카카오톡 채널, 네이버 예약, 인스타그램 DM으로 상담하세요. 안산시 단원구 고잔로 54 에이스타워 2층. 평일 10-22시, 토 10-18시.">
+    <link rel="canonical" href="https://sos-support.netlify.app/pages/contact">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="스포츠 컨디셔닝 서폿 안산점">
+    <meta property="og:title" content="문의·오시는 길 | 스포츠 컨디셔닝 서폿 안산점">
+    <meta property="og:description" content="카카오톡 채널, 네이버 예약, 인스타그램 DM으로 상담하세요. 안산시 단원구 고잔로 54 에이스타워 2층. 평일 10-22시, 토 10-18시.">
+    <meta property="og:url" content="https://sos-support.netlify.app/pages/contact">
+    <meta property="og:image" content="https://sos-support.netlify.app/assets/img/center-6.webp">
+    <link rel="icon" href="/assets/img/logo-192.webp" type="image/webp">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard-dynamic-subset.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/site.js" defer></script>
     <style>
-        /* 문의하기 페이지 상세 폼 스타일 */
-        .contact-details-box {
-            background-color: white;
-            padding: 30px;
-            border-radius: 12px;
-            border: 1px solid #eef2f6;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-            flex-grow: 1; /* 남은 공간을 차지하도록 설정 */
-        }
-        .detail-line {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 20px;
-        }
-        .detail-line .label-tag {
-            font-weight: 800;
-            color: #0052cc;
-            min-width: 90px;
-            font-size: 0.95rem;
-        }
-        .detail-line .val-text {
-            color: #475569;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        .naver-booking-btn {
-            display: block;
-            width: 100%;
-            padding: 18px 0;
-            background-color: #03c75a;
-            color: #ffffff;
-            text-align: center;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 1.1rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(3, 199, 90, 0.2);
-            transition: background-color 0.2s, transform 0.2s;
-        }
-        .naver-booking-btn:hover {
-            background-color: #02b351;
-            transform: translateY(-2px);
-        }
-        
-        /* 💡 2단 레이아웃 핵심 설정 */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr; /* 좌우 1:1 비율 */
-            gap: 30px;
-            align-items: start;
-        }
-
-        /* 정사각형 지도 컨테이너 */
-        .map-container {
-            width: 100%; 
-            padding-top: 100%; /* 가로세로 1:1 정사각형 */
-            position: relative; 
-            border-radius: 12px; 
-            overflow: hidden; 
-            border: 1px solid #eef2f6;
-            background-color: #f8f9fa;
-        }
-        .map-container iframe {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-        }
-
-        /* 정보 및 버튼 묶음 컨테이너 */
-        .info-button-wrapper {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+        .map-container { width: 100%; aspect-ratio: 1 / 1; position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #eef2f6; background-color: #f8f9fa; }
+        .map-container iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .info-button-wrapper { display: flex; flex-direction: column; gap: 20px; }
+        .contact-details-box { background: #fff; padding: 28px; border-radius: 12px; border: 1px solid #eef2f6; box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column; gap: 18px; }
+        .detail-line { display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: start; }
+        .detail-line .label-tag { font-weight: 800; color: #1a365d; font-size: 0.95rem; }
+        .detail-line .val-text { color: #334155; font-size: 0.95rem; line-height: 1.6; }
+        .detail-line .closed { color: #dc2626; font-weight: 700; }
+        .partnership-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .partner-card { padding: 30px; text-align: center; border-top: 4px solid #0052cc; background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .partner-card .icon { font-size: 2rem; margin-bottom: 12px; }
+        .partner-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; }
+        .partner-card p { color: #666; font-size: 0.95rem; line-height: 1.6; }
+        .partner-cta { text-align: center; padding: 10px 0 70px; }
         @media screen and (max-width: 768px) {
-            .contact-grid {
-                grid-template-columns: 1fr; /* 모바일에서는 1열 */
-            }
+            .contact-grid, .partnership-grid { grid-template-columns: 1fr; }
+            .map-container { aspect-ratio: 4 / 3; }
+            .detail-line { grid-template-columns: 1fr; gap: 4px; }
+            .contact-details-box { padding: 22px 18px; }
         }
     </style>
 </head>
@@ -98,22 +52,22 @@
         </div>
         <header>
             <div class="header-container">
-                <div class="logo"><a href="../index.html" style="text-decoration:none; color:#111; display:flex; align-items:center; gap:10px;"><img src="../assets/logo.jpg" alt="로고" style="height:30px;">스포츠 컨디셔닝 서폿</a></div>
-                <nav id="main-nav">
+                <div class="logo"><a href="/" class="logo-link"><img src="/assets/img/logo-header.webp" alt="서폿 로고" width="35" height="30">스포츠 컨디셔닝 서폿</a></div>
+                <nav id="main-nav" aria-label="주 메뉴">
                     <ul>
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="./about.html">서폿 소개</a></li>
-                        <li><a href="./coach.html">코치 소개</a></li>
-                        <li><a href="./pricing.html">가격 안내</a></li>
-                        <li><a href="./reviews.html">후기 모음</a></li>
-                        <li><a href="./academy.html">아카데미</a></li>
-                        <li><a href="./contact.html" class="active">문의하기</a></li>
-                        <li><a href="./Journal.html">서폿 저널</a></li>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/pages/about">서폿 소개</a></li>
+                        <li><a href="/pages/coach">코치 소개</a></li>
+                        <li><a href="/pages/pricing">가격 안내</a></li>
+                        <li><a href="/pages/reviews">후기 모음</a></li>
+                        <li><a href="/pages/academy">아카데미</a></li>
+                        <li><a class="active" aria-current="page" href="/pages/contact">문의하기</a></li>
+                        <li><a href="/pages/journal">서폿 저널</a></li>
                     </ul>
                 </nav>
                 <div class="header-right-group">
-                    <a href="https://map.naver.com/p/search/%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF/place/1297992851?placePath=/ticket?bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&from=map&fromPanelNum=2&timestamp=202606231609&locale=ko&svcName=map_pcv5&searchText=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&entry=pll&fromNxList=true&filterType=%EC%97%85%EC%B2%B4&bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&searchType=place&c=13.53,0,0,0,dh" class="btn-top-accent">예약하기</a>
-                    <button class="menu-toggle-btn" id="menuToggle">
+                    <a href="https://map.naver.com/p/search/%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF/place/1297992851?placePath=/ticket?bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&from=map&fromPanelNum=2&timestamp=202606231609&locale=ko&svcName=map_pcv5&searchText=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&entry=pll&fromNxList=true&filterType=%EC%97%85%EC%B2%B4&bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&searchType=place&c=13.53,0,0,0,dh" class="btn-top-accent" target="_blank" rel="noopener">예약하기</a>
+                    <button class="menu-toggle-btn" id="menuToggle" type="button" aria-label="메뉴 열기" aria-controls="main-nav" aria-expanded="false">
                         <span></span><span></span><span></span>
                     </button>
                 </div>
@@ -124,127 +78,94 @@
     <section class="sub-page-hero text-center">
         <div class="container">
             <h1 class="sub-title">CONTACT US</h1>
-            <p class="sub-desc" style="color: #0052cc; font-weight: 700;">지점 위치와 실시간 예약 스케줄을 확인해 주세요.</p>
+            <p class="sub-desc sub-desc-accent">편한 채널로 상담을 남겨 주세요. 확인 후 바로 연락드립니다.</p>
         </div>
     </section>
 
-    <section class="section-padding bg-light" style="padding-top: 20px;">
+    <section class="section-padding bg-light contact-section">
         <div class="container">
-            <!-- 💡 좌측 지도 | 우측 설명+버튼 2단 레이아웃 -->
+
+            <!-- 상담 채널: 카카오톡 > 네이버 > 인스타그램 (주소는 /js/site.js 에서 관리) -->
+            <div class="channel-list" aria-label="상담 채널">
+                <a class="channel-btn channel-kakao" data-channel="kakao" href="#">
+                    <span class="channel-name">카카오톡 채널 상담</span>
+                    <span class="channel-desc">가장 빠른 답변 · 상담 시간 조율</span>
+                </a>
+                <a class="channel-btn channel-naver" data-channel="naver" href="#">
+                    <span class="channel-name">네이버 예약</span>
+                    <span class="channel-desc">실시간 스케줄 확인 후 바로 예약</span>
+                </a>
+                <a class="channel-btn channel-insta" data-channel="instagram" href="#">
+                    <span class="channel-name">인스타그램 DM</span>
+                    <span class="channel-desc">사진·영상과 함께 편하게 문의</span>
+                </a>
+            </div>
+
             <div class="contact-grid">
-                
-                <!-- 왼쪽: 정사각형 지도 -->
                 <div class="map-container">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d890.3895770978405!2d126.83146783874334!3d37.319117772871365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357b6f0473f0b6c9%3A0x6d7749e7a9a639a0!2z7JeQ7J207Iqk7YOA7JuM!5e0!3m2!1sko!2skr!4v1782208017306!5m2!1sko!2skr" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <iframe title="서폿 안산점 위치 지도" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d890.3895770978405!2d126.83146783874334!3d37.319117772871365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357b6f0473f0b6c9%3A0x6d7749e7a9a639a0!2z7JeQ7J207Iqk7YOA7JuM!5e0!3m2!1sko!2skr!4v1782208017306!5m2!1sko!2skr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
 
-                <!-- 오른쪽: 설명칸(위) + 예약버튼(아래) -->
                 <div class="info-button-wrapper">
-                    <<div class="contact-details-box" style="display: flex; flex-direction: column; gap: 20px; font-family: sans-serif;">
-    
-                    <div class="detail-line" style="display: flex; align-items: flex-start;">
-                        <span class="label-tag" style="width: 140px; flex-shrink: 0; font-weight: bold; color: #1A365D; font-size: 15px;">📍 찾아오시는 길</span>
-                        <span class="val-text" style="color: #334155; line-height: 1.6; font-size: 15px;">
-                            경기도 안산시 단원구 고잔로 54<br>에이스타워 2층 209호
-                        </span>
+                    <div class="contact-details-box">
+                        <div class="detail-line">
+                            <span class="label-tag">📍 찾아오시는 길</span>
+                            <span class="val-text">경기도 안산시 단원구 고잔로 54<br>에이스타워 2층 209호</span>
+                        </div>
+                        <div class="detail-line">
+                            <span class="label-tag">🚗 주차 안내</span>
+                            <span class="val-text">• 건물 내 지하주차장 2시간 지원 가능<br>• 건물 앞뒤 공영주차장 이용 가능 (유료)</span>
+                        </div>
+                        <div class="detail-line">
+                            <span class="label-tag">🕒 운영 시간</span>
+                            <span class="val-text">• 월 - 금 : 10:00 - 22:00 (야간 운영)<br>• 토요일 : 10:00 - 18:00<br><span class="closed">• 매주 일요일 휴무</span></span>
+                        </div>
+                        <div class="detail-line">
+                            <span class="label-tag">💡 안내</span>
+                            <span class="val-text">• 퇴근 후 케어가 가능한 야간 예약제 운영<br>• <b>방문 복장</b>: 편안한 복장 권장 (운동복 또는 잘 늘어나는 기능성 의류)</span>
+                        </div>
                     </div>
-                    
-                    <div class="detail-line" style="display: flex; align-items: flex-start;">
-                        <span class="label-tag" style="width: 140px; flex-shrink: 0; font-weight: bold; color: #1A365D; font-size: 15px;">🚗 주차 안내</span>
-                        <span class="val-text" style="color: #334155; line-height: 1.6; font-size: 15px;">
-                            • 건물 내 지하주차 2시간 지원 가능<br>
-                            • 건물 앞뒤 공영주차장 이용 가능 (유료)
-                        </span>
-                    </div>
-
-                    <div class="detail-line" style="display: flex; align-items: flex-start;">
-                        <span class="label-tag" style="width: 140px; flex-shrink: 0; font-weight: bold; color: #1A365D; font-size: 15px;">🕒 운영 시간</span>
-                        <span class="val-text" style="color: #334155; line-height: 1.6; font-size: 15px;">
-                            • 월 - 금 : 10:00 - 22:00 (야간 운영)<br>
-                            • 토요일 : 10:00 - 18:00<br>
-                            <span style="color: #dc2626; font-weight: bold;">• 매주 일요일 휴무</span>
-                        </span>
-                    </div>
-
-                    <div class="detail-line" style="display: flex; align-items: flex-start;">
-                        <span class="label-tag" style="width: 140px; flex-shrink: 0; font-weight: bold; color: #1A365D; font-size: 15px;">💡 안내 및 예약</span>
-                        <span class="val-text" style="color: #334155; line-height: 1.6; font-size: 15px;">
-                            • <b>예약 채널</b>: 네이버 예약, 카카오톡 채널, 인스타그램 DM<br>
-                            • 퇴근 후 케어가 가능한 야간 예약제 운영<br>
-                            • <b>방문 복장</b>: 편안한 복장 권장 (운동복 또는 잘 늘어나는 기능성 의류)
-                        </span>
-                    </div>
-
                 </div>
-                    
-                    <a href="https://map.naver.com/p/search/%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF/place/1297992851?placePath=/ticket?bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&from=map&fromPanelNum=2&timestamp=202606231609&locale=ko&svcName=map_pcv5&searchText=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&entry=pll&fromNxList=true&filterType=%EC%97%85%EC%B2%B4&bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&searchType=place&c=13.53,0,0,0,dh" target="_blank" class="naver-booking-btn">
-                        💚 실시간 스케줄 확인 및 네이버 예약하기
-                    </a>
-                </div>
-
             </div>
         </div>
     </section>
 
-
-                       <!-- [신규 추가] 협력 및 비즈니스 파트너십 섹션 -->
-<section class="section-padding bg-light">
-    <div class="container">
-        <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">비즈니스 파트너십 및 전문 지원</h2>
-        
-        <div class="partnership-grid">
-            
-            <div class="facility-card" style="padding: 30px; text-align: center; border-top: 4px solid #0052cc; background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <div style="font-size: 2rem; margin-bottom: 15px;">🤝</div>
-                <h4 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 15px;">협력 업체 및 제휴사 후원사</h4>
-                <p style="color: #666; font-size: 0.95rem; line-height: 1.6; margin: 0;">건강한 스포츠 문화를 함께 만들어가는 공식 파트너사들과 견고한 네트워크를 구축하고 있습니다.</p>
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">비즈니스 파트너십 및 전문 지원</h2>
+            <div class="partnership-grid">
+                <div class="partner-card">
+                    <div class="icon">🤝</div>
+                    <h3>협력 업체 및 제휴·후원사</h3>
+                    <p>건강한 스포츠 문화를 함께 만들어가는 공식 파트너사들과 견고한 네트워크를 구축하고 있습니다.</p>
+                </div>
+                <div class="partner-card">
+                    <div class="icon">🔬</div>
+                    <h3>연구 개발 LAB</h3>
+                    <p>최신 스포츠의학 데이터를 기반으로 독자적인 스트레칭 보조 및 평가 기법을 연구·개발합니다.</p>
+                </div>
+                <div class="partner-card">
+                    <div class="icon">🚗</div>
+                    <h3>출장 케어 지원</h3>
+                    <p>기업, 학교, 경기 현장 등 컨디셔닝이 필요한 곳 어디든 전문가가 직접 방문하여 케어합니다.</p>
+                </div>
             </div>
-
-            <div class="facility-card" style="padding: 30px; text-align: center; border-top: 4px solid #0052cc; background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <div style="font-size: 2rem; margin-bottom: 15px;">🔬</div>
-                <h4 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 15px;">연구 개발 LAB</h4>
-                <p style="color: #666; font-size: 0.95rem; line-height: 1.6; margin: 0;">최신 스포츠 의학 데이터를 기반으로, 독자적인 스트레칭 보조 및 평가 기법을 연구·개발합니다.</p>
-            </div>
-
-            <div class="facility-card" style="padding: 30px; text-align: center; border-top: 4px solid #0052cc; background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <div style="font-size: 2rem; margin-bottom: 15px;">🚗</div>
-                <h4 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 15px;">출장 케어 지원</h4>
-                <p style="color: #666; font-size: 0.95rem; line-height: 1.6; margin: 0;">기업, 학교, 경기 현장 등 컨디셔닝이 필요한 곳 어디든 전문가가 직접 방문하여 케어합니다.</p>
-            </div>
-
         </div>
+    </section>
+
+    <div class="partner-cta">
+        <a class="btn-accent-lg" href="https://forms.gle/He8fv86Y6pEE51ey9" target="_blank" rel="noopener">기업 및 단체 제휴 문의하기</a>
     </div>
 
-    <style>
-        .partnership-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr); /* 가로 3열 동일 비율 */
-            gap: 30px; /* 카드 사이 간격 */
-        }
+    <footer>
+        <div class="container">
+            <p class="footer-brand">스포츠 컨디셔닝 서폿 안산점</p>
+            <p>경기도 안산시 단원구 고잔로 54 에이스타워 2층 209호</p>
+            <p>평일 10:00 - 22:00 · 토 10:00 - 18:00 · 일요일 휴무</p>
+            <p class="footer-links"><a href="/pages/contact">오시는 길·문의</a> · <a href="/start">처음 오시는 분</a></p>
+            <p>&copy; 2026 스포츠 컨디셔닝 서폿(SUPPORT) 안산점. All Rights Reserved.</p>
+        </div>
+    </footer>
 
-        /* 태블릿 및 모바일 환경에서는 다시 세로 1열로 변경 */
-        @media (max-width: 768px) {
-            .partnership-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</section>
-
-
-        <!-- 제휴 문의 버튼 섹션 -->
-    <div style="text-align: center; margin: 40px 0 80px 0;">
-        <a href="https://forms.gle/He8fv86Y6pEE51ey9" style="background-color: #0052cc; color: #ffffff; padding: 18px 50px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1.1rem; display: inline-block; transition: background 0.3s; box-shadow: 0 4px 12px rgba(0,82,204,0.3);">기업 및 단체 제휴 문의하기</a>
-    </div>
-
-    
-    <script>
-        const menuToggle = document.getElementById('menuToggle');
-        const mainNav = document.getElementById('main-nav');
-        menuToggle.addEventListener('click', () => {
-            mainNav.classList.toggle('active');
-            menuToggle.classList.toggle('open');
-        });
-    </script>
 </body>
 </html>

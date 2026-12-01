@@ -1,601 +1,492 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SUPPOT ACADEMY | 서폿 아카데미</title>
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
-<style>
-    :root {
-        --primary-color: #111625; 
-        --accent-color: #c5a059; 
-        --text-main: #2c3e50;
-        --text-light: #64748b;
-        --bg-light: #f9fbfd;
-        --bg-white: #ffffff;
-        --border-color: #e2e8f0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPPORT ACADEMY | 서폿 아카데미 2027 개강</title>
+    <meta name="description" content="스포츠 컨디셔닝 서폿 아카데미. 현장에서 바로 쓰는 스포츠 컨디셔닝 케어 전문가 양성 과정이 2027년 첫 기수로 개강합니다. 개강 알림을 신청하세요.">
+    <link rel="canonical" href="https://sos-support.netlify.app/pages/academy">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="스포츠 컨디셔닝 서폿 안산점">
+    <meta property="og:title" content="SUPPORT ACADEMY | 서폿 아카데미 2027 개강">
+    <meta property="og:description" content="현장에서 바로 쓰는 스포츠 컨디셔닝 케어 전문가 양성 과정. 2027년 첫 기수 개강 예정.">
+    <meta property="og:url" content="https://sos-support.netlify.app/pages/academy">
+    <meta property="og:image" content="https://sos-support.netlify.app/assets/img/center-4.webp">
+    <link rel="icon" href="/assets/img/logo-192.webp" type="image/webp">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard-dynamic-subset.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/site.js" defer></script>
+    <style>
+        /* 아카데미 전용 스타일 (ac- 접두사로 공통 스타일과 분리) */
+        .academy-page {
+            --ac-navy: #111625;
+            --ac-navy-deep: #070a12;
+            --ac-gold: #c5a059;
+            --ac-gold-soft: rgba(197, 160, 89, 0.14);
+            --ac-text: #2c3e50;
+            --ac-muted: #64748b;
+            --ac-bg: #f9fbfd;
+            --ac-line: #e2e8f0;
+        }
+        .ac-section { padding: 110px 0; }
+        .ac-title { font-size: 2.2rem; font-weight: 700; color: var(--ac-navy); text-align: center; margin-bottom: 12px; letter-spacing: -0.5px; }
+        .ac-eyebrow { display: block; text-align: center; font-size: 0.85rem; color: var(--ac-gold); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 10px; }
+        .ac-sub { text-align: center; font-size: 1rem; color: var(--ac-muted); margin: 0 auto 60px; max-width: 640px; }
 
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Pretendard', sans-serif;
-    }
+        .fade-in-up { opacity: 0; transform: translateY(40px); transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-in-up.visible { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .fade-in-up { opacity: 1; transform: none; transition: none; } }
 
-    body {
-        color: var(--text-main);
-        line-height: 1.65;
-        background-color: var(--bg-white);
-        -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
-    }
+        /* 버튼 */
+        .ac-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .ac-btn { display: inline-block; font-size: 1rem; font-weight: 700; padding: 16px 44px; border-radius: 4px; text-decoration: none; text-align: center; letter-spacing: 0.03em; transition: transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s; }
+        .ac-btn:hover { transform: translateY(-3px); }
+        .ac-btn-gold { background: var(--ac-gold); color: #fff; border: 1px solid var(--ac-gold); }
+        .ac-btn-gold:hover { background: transparent; color: var(--ac-gold); }
+        .ac-btn-line { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+        .ac-btn-line:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
 
-    .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 30px;
-    }
+        /* 1. 히어로 */
+        .ac-hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--ac-navy) 0%, var(--ac-navy-deep) 100%);
+            color: #fff;
+            text-align: center;
+            padding: calc(var(--header-h) + 110px) 0 120px;
+        }
+        .ac-hero-bg { position: absolute; inset: 0; z-index: 0; opacity: 0.18; }
+        .ac-hero-bg img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+        .ac-hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at center, rgba(17,22,37,0.35) 0%, rgba(7,10,18,0.95) 75%); }
+        .ac-hero .container { position: relative; z-index: 1; }
+        .ac-open-badge { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--ac-gold); color: var(--ac-gold); padding: 7px 18px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.15em; margin-bottom: 28px; }
+        .ac-open-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ac-gold); box-shadow: 0 0 0 4px var(--ac-gold-soft); }
+        .ac-hero h1 { font-size: 4rem; font-weight: 800; letter-spacing: 0.06em; line-height: 1.15; margin-bottom: 20px; }
+        .ac-hero h1 span { color: var(--ac-gold); }
+        .ac-hero-lead { font-size: 1.3rem; font-weight: 500; color: #e2e8f0; margin-bottom: 10px; }
+        .ac-hero-note { font-size: 1rem; color: #94a3b8; margin-bottom: 44px; }
 
-    section {
-        padding: 140px 0;
-    }
+        /* 개강 요약 바 */
+        .ac-facts { background: #0d111d; border-top: 1px solid var(--ac-gold-soft); border-bottom: 1px solid var(--ac-gold-soft); }
+        .ac-facts ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); }
+        .ac-facts li { padding: 26px 20px; text-align: center; border-right: 1px solid rgba(255,255,255,0.06); }
+        .ac-facts li:last-child { border-right: none; }
+        .ac-facts small { display: block; color: var(--ac-gold); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; margin-bottom: 6px; }
+        .ac-facts strong { color: #fff; font-size: 1.02rem; font-weight: 700; }
 
-    /* 스크롤 애니메이션 기초 스타일 */
-    .fade-in-up {
-        opacity: 0;
-        transform: translateY(50px);
-        transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+        /* 흐르는 문구 */
+        .ac-marquee { overflow: hidden; white-space: nowrap; display: flex; background: var(--ac-navy-deep); padding: 18px 0; }
+        .ac-marquee-content { display: inline-block; flex-shrink: 0; animation: acMarquee 40s linear infinite; font-size: 0.95rem; font-weight: 600; color: rgba(197,160,89,0.75); letter-spacing: 0.18em; padding-right: 60px; }
+        @keyframes acMarquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-100%,0,0); } }
+        @media (prefers-reduced-motion: reduce) { .ac-marquee-content { animation: none; } }
 
-    .fade-in-up.visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
+        /* 2. 철학 */
+        .ac-philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; max-width: 960px; margin: 0 auto; }
+        .ac-def h3 { font-size: 1.25rem; color: var(--ac-gold); margin-bottom: 18px; font-weight: 700; position: relative; padding-bottom: 10px; }
+        .ac-def h3::after { content: ""; position: absolute; bottom: 0; left: 0; width: 30px; height: 2px; background: var(--ac-gold); }
+        .ac-def p { font-size: 1.05rem; line-height: 1.9; color: var(--ac-text); }
+        .ac-disclaimer { max-width: 960px; margin: 70px auto 0; background: var(--ac-bg); border-left: 3px solid var(--ac-gold); padding: 40px 44px; border-radius: 4px; }
+        .ac-disclaimer p { font-size: 1.03rem; color: var(--ac-navy); line-height: 1.85; }
+        .ac-disclaimer strong { color: #b91c1c; font-weight: 700; }
 
-    .section-title {
-        font-size: 2.4rem;
-        font-weight: 600;
-        color: var(--primary-color);
-        text-align: center;
-        margin-bottom: 16px;
-        letter-spacing: 0.06em;
-        word-break: keep-all;
-    }
-    .section-subtitle {
-        text-align: center;
-        font-size: 1rem;
-        color: var(--text-light);
-        margin-bottom: 80px;
-        font-weight: 400;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        word-break: keep-all;
-    }
+        /* 3. 대상 */
+        .ac-bg-light { background: var(--ac-bg); }
+        .ac-target-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .ac-target { background: #fff; border: 1px solid var(--ac-line); border-radius: 8px; padding: 36px 30px; }
+        .ac-target-icon { font-size: 2rem; margin-bottom: 14px; }
+        .ac-target h3 { font-size: 1.15rem; font-weight: 800; color: var(--ac-navy); margin-bottom: 10px; }
+        .ac-target p { color: var(--ac-muted); font-size: 0.96rem; }
 
-    /* 버튼 그룹 */
-    .button-group {
-        display: flex;
-        gap: 20px;
-        justify-content: center;
-        margin-top: 30px;
-        flex-wrap: wrap;
-    }
+        /* 4. 배우는 것 / 얻는 것 */
+        .ac-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+        .ac-feature { background: #fff; padding: 48px; border-radius: 8px; border: 1px solid var(--ac-line); box-shadow: 0 20px 50px rgba(0,0,0,0.02); }
+        .ac-feature h3 { font-size: 1.35rem; color: var(--ac-navy); margin-bottom: 28px; font-weight: 800; }
+        .ac-feature ul { list-style: none; }
+        .ac-feature li { position: relative; padding-left: 26px; margin-bottom: 20px; font-size: 1rem; line-height: 1.75; color: var(--ac-text); }
+        .ac-feature li:last-child { margin-bottom: 0; }
+        .ac-feature li::before { content: "—"; position: absolute; left: 0; top: 0; color: var(--ac-gold); font-weight: 700; }
+        .ac-feature li strong { display: block; color: var(--ac-navy); font-weight: 700; }
 
-    .btn {
-        display: inline-block;
-        font-size: 1rem;
-        font-weight: 600;
-        padding: 18px 54px;
-        border-radius: 4px;
-        text-decoration: none;
-        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        text-align: center;
-        letter-spacing: 0.05em;
-    }
+        /* 5. 커리큘럼 */
+        .ac-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .ac-card { background: #fff; border: 1px solid var(--ac-line); border-radius: 8px; padding: 46px 34px; position: relative; overflow: hidden; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s, border-color 0.4s; }
+        .ac-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--ac-gold); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+        .ac-card:hover { transform: translateY(-8px); border-color: rgba(197,160,89,0.35); box-shadow: 0 30px 60px rgba(197,160,89,0.08); }
+        .ac-card:hover::before { transform: scaleX(1); }
+        .ac-card-step { display: block; font-size: 0.82rem; color: var(--ac-gold); font-weight: 800; letter-spacing: 0.15em; margin-bottom: 14px; }
+        .ac-card h3 { font-size: 1.22rem; color: var(--ac-navy); margin-bottom: 26px; font-weight: 800; line-height: 1.4; }
+        .ac-card ul { list-style: none; }
+        .ac-card li { position: relative; padding-left: 16px; margin-bottom: 12px; font-size: 0.95rem; color: var(--ac-text); line-height: 1.65; }
+        .ac-card li::before { content: "•"; position: absolute; left: 0; top: 0; color: var(--ac-gold); }
 
-    /* 1. Hero Section */
-    .hero {
-        background-color: var(--primary-color);
-        background-image: linear-gradient(180deg, #111625 0%, #070a12 100%);
-        color: #ffffff;
-        padding: 220px 0 180px;
-        text-align: center;
-        position: relative;
-    }
-    .hero h1 {
-        font-size: 4.2rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        margin-bottom: 24px;
-        line-height: 1.2;
-    }
-    .hero p {
-        font-size: 1.35rem;
-        font-weight: 300;
-        color: #a0aec0;
-        margin-bottom: 50px;
-        letter-spacing: 0.2em;
-    }
-    .hero .primary-btn {
-        background-color: var(--accent-color);
-        color: #fff;
-        border: 1px solid var(--accent-color);
-    }
-    .hero .primary-btn:hover {
-        background-color: transparent;
-        color: var(--accent-color);
-        transform: translateY(-3px);
-    }
-    .hero .outline-btn {
-        background-color: transparent;
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.4);
-    }
-    .hero .outline-btn:hover {
-        background-color: rgba(255, 255, 255, 0.05);
-        border-color: #ffffff;
-        transform: translateY(-3px);
-    }
+        /* 6. 진행 흐름 */
+        .ac-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: acstep; }
+        .ac-steps li { position: relative; padding: 30px 24px; background: #fff; border: 1px solid var(--ac-line); border-radius: 8px; counter-increment: acstep; }
+        .ac-steps li::before { content: "0" counter(acstep); display: block; font-size: 1.6rem; font-weight: 900; color: var(--ac-gold); margin-bottom: 10px; }
+        .ac-steps h3 { font-size: 1.05rem; font-weight: 800; color: var(--ac-navy); margin-bottom: 6px; }
+        .ac-steps p { font-size: 0.93rem; color: var(--ac-muted); }
 
-    /* 무한 루프 텍스트 배너 */
-    .marquee-container {
-        overflow: hidden;
-        white-space: nowrap;
-        display: flex;
-        background: #0d111d;
-        border-top: 1px solid rgba(197, 160, 89, 0.15);
-        border-bottom: 1px solid rgba(197, 160, 89, 0.15);
-        padding: 24px 0;
-    }
-    .marquee-content {
-        display: inline-block;
-        animation: marquee 35s linear infinite;
-        font-size: 1.1rem;
-        font-weight: 500;
-        color: var(--accent-color);
-        letter-spacing: 0.18em;
-        padding-left: 60px;
-        text-transform: uppercase;
-    }
-    @keyframes marquee {
-        0% { transform: translate3d(0, 0, 0); }
-        100% { transform: translate3d(-100%, 0, 0); }
-    }
+        /* 7. 강사진 */
+        .ac-instructor { background: var(--ac-navy); color: #fff; }
+        .ac-instructor .ac-title { color: #fff; }
+        .ac-instructor .ac-sub { color: #94a3b8; }
+        .ac-coach-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .ac-coach-grid img { width: 100%; aspect-ratio: 794 / 1123; object-fit: cover; border-radius: 6px; box-shadow: 0 24px 50px rgba(0,0,0,0.35); }
+        .ac-creds { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 44px; }
+        .ac-creds li { border: 1px solid rgba(197,160,89,0.45); color: #e8d6ae; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; }
+        .ac-more { text-align: center; margin-top: 30px; }
+        .ac-more a { color: var(--ac-gold); font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; }
 
-    /* 2. Philosophy Section */
-    .philosophy {
-        background-color: var(--bg-white);
-    }
-    .philosophy-content {
-        max-width: 960px;
-        margin: 0 auto;
-    }
-    .philosophy-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 60px;
-        margin-bottom: 60px;
-        text-align: left;
-    }
-    .definition-block h3 {
-        font-size: 1.3rem;
-        color: var(--accent-color);
-        margin-bottom: 20px;
-        font-weight: 600;
-        letter-spacing: 0.03em;
-        position: relative;
-        padding-bottom: 10px;
-    }
-    .definition-block h3::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 30px;
-        height: 1px;
-        background-color: var(--accent-color);
-    }
-    .definition-block p {
-        font-size: 1.1rem;
-        line-height: 1.9;
-        color: var(--text-main);
-        word-break: keep-all;
-        font-weight: 300;
-    }
-    .disclaimer-box {
-        background-color: var(--bg-light);
-        border-left: 3px solid var(--accent-color);
-        padding: 45px;
-        border-radius: 4px;
-        margin-top: 80px;
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.02);
-    }
-    .disclaimer-box p {
-        font-size: 1.05rem;
-        color: var(--primary-color);
-        line-height: 1.85;
-        font-weight: 400;
-        word-break: keep-all;
-    }
-    .disclaimer-box .highlight {
-        color: #b91c1c;
-        font-weight: 600;
-    }
+        /* 8. 현장 기록 */
+        .ac-archive { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+        .ac-archive figure { position: relative; border-radius: 8px; overflow: hidden; background: #e2e8f0; aspect-ratio: 4 / 3; }
+        .ac-archive figure:first-child { grid-row: span 2; aspect-ratio: auto; }
+        .ac-archive img { width: 100%; height: 100%; object-fit: cover; }
+        .ac-archive figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 12px; color: #fff; font-weight: 700; font-size: 0.92rem; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); }
 
-    /* 3. Features Section */
-    .features {
-        background-color: var(--bg-light);
-    }
-    .grid-2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 50px;
-    }
-    .feature-box {
-        background: #fff;
-        padding: 55px;
-        border-radius: 6px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.02);
-        border: 1px solid var(--border-color);
-        transition: transform 0.4s ease, box-shadow 0.4s ease;
-    }
-    .feature-box:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.04);
-    }
-    .feature-box h3 {
-        font-size: 1.45rem;
-        color: var(--primary-color);
-        margin-bottom: 35px;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-    }
-    .feature-list {
-        list-style: none;
-    }
-    .feature-list li {
-        position: relative;
-        padding-left: 24px;
-        margin-bottom: 22px;
-        font-size: 1.05rem;
-        line-height: 1.75;
-        word-break: keep-all;
-        color: var(--text-main);
-        font-weight: 300;
-    }
-    .feature-list li strong {
-        font-weight: 600;
-        color: var(--primary-color);
-    }
-    .feature-list li::before {
-        content: "—";
-        position: absolute;
-        left: 0;
-        top: 0;
-        color: var(--accent-color);
-        font-weight: bold;
-    }
+        /* 9. 신청 */
+        .ac-apply { text-align: center; background: linear-gradient(180deg, #fff 0%, var(--ac-bg) 100%); }
+        .ac-apply h2 { font-size: 2.2rem; font-weight: 800; color: var(--ac-navy); margin-bottom: 18px; }
+        .ac-apply-lead { font-size: 1.08rem; color: var(--ac-muted); margin-bottom: 14px; }
+        .ac-apply-tip { display: inline-block; background: var(--ac-gold-soft); color: #7a5a1c; font-weight: 700; font-size: 0.95rem; padding: 10px 18px; border-radius: 6px; margin-bottom: 36px; }
+        .ac-apply .channel-list { max-width: 760px; margin: 0 auto 20px; }
+        .ac-apply-sub { font-size: 0.92rem; color: var(--ac-muted); }
+        .ac-apply-sub a { color: var(--primary); font-weight: 700; }
 
-    /* 4. Curriculum Section */
-    .curriculum {
-        background-color: var(--bg-white);
-    }
-    .grid-3 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 35px;
-    }
-    .card {
-        background-color: var(--bg-white);
-        border: 1px solid var(--border-color);
-        border-top: 1px solid var(--border-color);
-        border-radius: 6px;
-        padding: 55px 40px;
-        position: relative;
-        overflow: hidden;
-        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease;
-    }
-    .card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 3px;
-        background-color: var(--accent-color);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .card:hover {
-        transform: translateY(-10px);
-        border-color: rgba(197, 160, 89, 0.3);
-        box-shadow: 0 40px 70px rgba(197, 160, 89, 0.07);
-    }
-    .card:hover::before {
-        transform: scaleX(1);
-    }
-    .card-step {
-        font-size: 0.85rem;
-        color: var(--accent-color);
-        font-weight: 600;
-        letter-spacing: 0.15em;
-        margin-bottom: 20px;
-        display: block;
-    }
-    .card h3 {
-        font-size: 1.3rem;
-        color: var(--primary-color);
-        margin-bottom: 35px;
-        font-weight: 600;
-        line-height: 1.4;
-        letter-spacing: 0.02em;
-    }
-    .card ul {
-        list-style: none;
-    }
-    .card ul li {
-        position: relative;
-        padding-left: 18px;
-        margin-bottom: 16px;
-        font-size: 0.95rem;
-        color: var(--text-main);
-        line-height: 1.65;
-        word-break: keep-all;
-        font-weight: 300;
-    }
-    .card ul li::before {
-        content: "•";
-        position: absolute;
-        left: 0;
-        top: 0;
-        color: var(--accent-color);
-        font-size: 1rem;
-    }
-
-    /* 5. Instructor Section */
-    .instructor {
-        background-color: var(--primary-color);
-        color: #fff;
-    }
-    .instructor .section-title {
-        color: #fff;
-    }
-    .instructor .section-subtitle {
-        color: #64748b;
-    }
-    .instructor-img-wrapper {
-        max-width: 900px;
-        margin: 0 auto;
-        text-align: center;
-    }
-    .instructor-img-wrapper img {
-        width: 100%;
-        height: auto;
-        border-radius: 6px;
-        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
-    }
-
-    /* 6. Contact CTA Section */
-    .contact {
-        background-color: var(--bg-white);
-        text-align: center;
-        padding: 160px 0;
-    }
-    .contact h2 {
-        font-size: 2.3rem;
-        font-weight: 600;
-        color: var(--primary-color);
-        margin-bottom: 24px;
-        letter-spacing: 0.03em;
-    }
-    .contact p {
-        font-size: 1.15rem;
-        color: var(--text-light);
-        margin-bottom: 50px;
-        font-weight: 300;
-    }
-    
-    .contact .primary-btn {
-        background-color: var(--primary-color);
-        color: #fff;
-        border: 1px solid var(--primary-color);
-    }
-    .contact .primary-btn:hover {
-        background-color: transparent;
-        color: var(--primary-color);
-        transform: translateY(-3px);
-    }
-    .contact .outline-btn {
-        background-color: transparent;
-        color: var(--primary-color);
-        border: 1px solid var(--border-color);
-    }
-    .contact .outline-btn:hover {
-        background-color: var(--bg-light);
-        border-color: var(--primary-color);
-        transform: translateY(-3px);
-    }
-
-    /* 모바일 반응형 처리 */
-    @media (max-width: 768px) {
-        .hero h1 { font-size: 2.6rem; }
-        .hero p { font-size: 1.1rem; padding: 0 10px; letter-spacing: 0.1em; }
-        .philosophy-grid { grid-template-columns: 1fr; gap: 40px; text-align: left; }
-        .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 35px; }
-        .section-title { font-size: 2rem; }
-        section { padding: 90px 0; }
-        .card { padding: 45px 30px; }
-        .button-group { flex-direction: column; align-items: center; gap: 15px; }
-        .btn { width: 100%; max-width: 340px; padding: 16px 20px; }
-        .marquee-content { font-size: 1rem; padding-left: 40px; }
-    }
-</style>
+        /* 반응형 */
+        @media (max-width: 1024px) {
+            .ac-section { padding: 84px 0; }
+            .ac-hero h1 { font-size: 3.1rem; }
+            .ac-facts ul { grid-template-columns: repeat(2, 1fr); }
+            .ac-facts li:nth-child(2) { border-right: none; }
+            .ac-facts li:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,0.06); }
+            .ac-target-grid, .ac-grid-3 { grid-template-columns: 1fr 1fr; }
+            .ac-steps, .ac-coach-grid { grid-template-columns: repeat(2, 1fr); }
+            .ac-coach-grid { max-width: 640px; }
+        }
+        @media (max-width: 768px) {
+            .ac-section { padding: 64px 0; }
+            .ac-title, .ac-apply h2 { font-size: 1.6rem; }
+            .ac-sub { margin-bottom: 36px; font-size: 0.95rem; }
+            .ac-hero { padding: calc(var(--header-h) + 56px) 0 64px; }
+            .ac-hero h1 { font-size: 2.3rem; letter-spacing: 0.03em; }
+            .ac-hero-lead { font-size: 1.08rem; }
+            .ac-hero-note { font-size: 0.92rem; margin-bottom: 32px; }
+            .ac-btns { flex-direction: column; align-items: stretch; }
+            .ac-btn { width: 100%; padding: 15px 20px; }
+            .ac-facts li { padding: 18px 12px; }
+            .ac-facts strong { font-size: 0.92rem; }
+            .ac-philosophy-grid, .ac-grid-2, .ac-target-grid, .ac-grid-3, .ac-steps { grid-template-columns: 1fr; gap: 18px; }
+            .ac-philosophy-grid { gap: 36px; }
+            .ac-disclaimer { margin-top: 44px; padding: 26px 22px; }
+            .ac-feature, .ac-card { padding: 30px 24px; }
+            .ac-target { padding: 26px 22px; }
+            .ac-coach-grid { gap: 12px; }
+            .ac-archive { grid-template-columns: 1fr 1fr; }
+            .ac-archive figure:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
+            .br-pc { display: none; }
+        }
+    </style>
 </head>
-<body>
+<body class="academy-page">
 
-    <header class="hero">
-        <div class="container fade-in-up">
-            <h1>SUPPOT ACADEMY</h1>
-            <p>스포츠 컨디셔닝 케어 전문가 양성 과정</p>
-            <div class="button-group">
-                <a href="#apply" class="btn primary-btn">아카데미 수강신청</a>
-                <a href="#" class="btn outline-btn">강의 일정 확인하기</a>
+    <div class="fixed-top-area">
+        <div class="top-slogan-banner">
+            <div class="container text-center">
+                <span>안산 최초 스포츠 컨디셔닝 전문 센터</span>
             </div>
         </div>
-    </header>
-
-    <div class="marquee-container">
-        <div class="marquee-content">
-            SUPPOT ACADEMY • DETAILED MOVEMENT ANALYSIS • SPORTS CONDITIONING CARE • PERFORMANCE OPTIMIZATION • EVIDENCE BASED SYSTEM • 
-        </div>
-        <div class="marquee-content" aria-hidden="true">
-            SUPPOT ACADEMY • DETAILED MOVEMENT ANALYSIS • SPORTS CONDITIONING CARE • PERFORMANCE OPTIMIZATION • EVIDENCE BASED SYSTEM • 
-        </div>
+        <header>
+            <div class="header-container">
+                <div class="logo"><a href="/" class="logo-link"><img src="/assets/img/logo-header.webp" alt="서폿 로고" width="35" height="30">스포츠 컨디셔닝 서폿</a></div>
+                <nav id="main-nav" aria-label="주 메뉴">
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/pages/about">서폿 소개</a></li>
+                        <li><a href="/pages/coach">코치 소개</a></li>
+                        <li><a href="/pages/pricing">가격 안내</a></li>
+                        <li><a href="/pages/reviews">후기 모음</a></li>
+                        <li><a class="active" aria-current="page" href="/pages/academy">아카데미</a></li>
+                        <li><a href="/pages/contact">문의하기</a></li>
+                        <li><a href="/pages/journal">서폿 저널</a></li>
+                    </ul>
+                </nav>
+                <div class="header-right-group">
+                    <a href="#apply" class="btn-top-accent">개강 알림 신청</a>
+                    <button class="menu-toggle-btn" id="menuToggle" type="button" aria-label="메뉴 열기" aria-controls="main-nav" aria-expanded="false">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </header>
     </div>
 
-    <section class="philosophy">
-        <div class="container">
-            <div class="fade-in-up">
-                <h2 class="section-title">스포츠 컨디셔닝 케어</h2>
-                <p class="section-subtitle">Sports Conditioning Care</p>
+    <main>
+        <!-- 1. 히어로 -->
+        <section class="ac-hero">
+            <div class="ac-hero-bg" aria-hidden="true">
+                <img src="/assets/img/center-4.webp" alt="" fetchpriority="high" decoding="async">
             </div>
-            
-            <div class="philosophy-content fade-in-up">
-                <div class="philosophy-grid">
-                    <div class="definition-block">
+            <div class="container fade-in-up">
+                <span class="ac-open-badge">2027 GRAND OPEN</span>
+                <h1>SUPPORT<br><span>ACADEMY</span></h1>
+                <p class="ac-hero-lead">현장에서 바로 쓰는 스포츠 컨디셔닝 케어 전문가 양성 과정</p>
+                <p class="ac-hero-note">2027년 첫 기수 개강을 준비하고 있습니다. 알림을 신청하시면 일정을 가장 먼저 안내해 드립니다.</p>
+                <div class="ac-btns">
+                    <a href="#apply" class="ac-btn ac-btn-gold">개강 알림 신청하기</a>
+                    <a href="#curriculum" class="ac-btn ac-btn-line">커리큘럼 보기</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 개강 요약 -->
+        <div class="ac-facts">
+            <ul class="container">
+                <li><small>OPEN</small><strong>2027년 첫 기수 (예정)</strong></li>
+                <li><small>COURSE</small><strong>LEVEL 1 · LEVEL 2 · 장비 과정</strong></li>
+                <li><small>STYLE</small><strong>이론 + 실기 실습</strong></li>
+                <li><small>PLACE</small><strong>서폿 안산점</strong></li>
+            </ul>
+        </div>
+
+        <div class="ac-marquee" aria-hidden="true">
+            <div class="ac-marquee-content">SUPPORT ACADEMY • MOVEMENT ANALYSIS • SPORTS CONDITIONING CARE • PERFORMANCE OPTIMIZATION • EVIDENCE-BASED SYSTEM •&nbsp;</div>
+            <div class="ac-marquee-content">SUPPORT ACADEMY • MOVEMENT ANALYSIS • SPORTS CONDITIONING CARE • PERFORMANCE OPTIMIZATION • EVIDENCE-BASED SYSTEM •&nbsp;</div>
+        </div>
+
+        <!-- 2. 철학 -->
+        <section class="ac-section">
+            <div class="container">
+                <div class="fade-in-up">
+                    <span class="ac-eyebrow">Philosophy</span>
+                    <h2 class="ac-title">스포츠 컨디셔닝 케어</h2>
+                    <p class="ac-sub">서폿 아카데미가 가르치는 케어의 정의와 원칙입니다.</p>
+                </div>
+                <div class="ac-philosophy-grid fade-in-up">
+                    <div class="ac-def">
                         <h3>Conditioning (조건, 조건화)</h3>
-                        <p>최적의 신체 상태를 만들기 위해 체력을 관리하고, 회복하는 과정을 의미합니다.</p>
+                        <p>최적의 신체 상태를 만들기 위해 체력을 관리하고 회복하는 과정을 의미합니다.</p>
                     </div>
-                    
-                    <div class="definition-block">
+                    <div class="ac-def">
                         <h3>컨디셔닝 케어의 정의</h3>
-                        <p>불편한 움직임, 불편한 통증을 최소화시키기 위한 여러 가지 방법들을 이용하는 과정에서 스트레칭, 근막이완, 스포츠마사지, 메뉴얼 테크닉, 온냉찜질, 움직임 재교육, 근육 활성화를 이끌어내는 종합적인 과정입니다.</p>
+                        <p>불편한 움직임과 통증을 최소화하기 위해 스트레칭, 근막이완, 스포츠 마사지, 매뉴얼 테크닉, 온냉찜질, 움직임 재교육, 근육 활성화 등 여러 방법을 활용하는 종합적인 과정입니다.</p>
                     </div>
                 </div>
-
-                <div class="disclaimer-box">
+                <div class="ac-disclaimer fade-in-up">
                     <p>
-                        컨디셔닝 케어는 <span class="highlight">치료가 아닙니다.</span> 진단을 내릴 수도 없고, 처방을 내릴 수도 없습니다.<br><br>
-                        우리가 할 수 있는 것은 검증된 전문 지식을 가지고 회원님의 불편함을 해결하는 데 도움을 드릴 뿐입니다. 그렇기 때문에 케어 역시 <span class="highlight">스스로의 의지가 없으면 해결하기 쉽지 않습니다.</span>
+                        컨디셔닝 케어는 <strong>치료가 아닙니다.</strong> 진단을 내릴 수도, 처방을 내릴 수도 없습니다.<br><br>
+                        우리가 할 수 있는 것은 검증된 전문 지식으로 회원님의 불편함을 해결하도록 돕는 일입니다. 그렇기 때문에 케어 역시 <strong>스스로의 의지가 없으면 해결하기 쉽지 않습니다.</strong>
                     </p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="features">
-        <div class="container grid-2 fade-in-up">
-            <div class="feature-box">
-                <h3>무엇을 배우는가?</h3>
-                <ul class="feature-list">
-                    <li><strong>실전 기능해부학 및 운동역학:</strong> 뼈, 근육, 신경계의 유기적 연결성 이해 및 보상 패턴 분석</li>
-                    <li><strong>부상 기전(Mechanism) 분석:</strong> 통증 원인 추적 및 관절의 가동성(Mobility)과 안정성(Stability) 평가</li>
-                    <li><strong>1:1 맞춤형 케어 솔루션:</strong> '통증 기억'을 지우는 패시브 스트레칭과 올바른 움직임을 입력하는 능동적 안정화 운동 결합 테크닉</li>
+        <!-- 3. 이런 분께 -->
+        <section class="ac-section ac-bg-light">
+            <div class="container">
+                <div class="fade-in-up">
+                    <span class="ac-eyebrow">Who</span>
+                    <h2 class="ac-title">이런 분께 추천합니다</h2>
+                    <p class="ac-sub">현장에서 회원과 선수를 직접 만나는 지도자를 위한 과정입니다.</p>
+                </div>
+                <div class="ac-target-grid fade-in-up">
+                    <div class="ac-target">
+                        <div class="ac-target-icon" aria-hidden="true">🏋️</div>
+                        <h3>트레이너·운동 지도자</h3>
+                        <p>운동 지도에 케어를 더해, 불편감이 있는 회원도 자신 있게 맡고 싶은 분</p>
+                    </div>
+                    <div class="ac-target">
+                        <div class="ac-target-icon" aria-hidden="true">⚽</div>
+                        <h3>선수 트레이너·코치</h3>
+                        <p>유소년·엘리트 선수의 컨디션과 부상 예방을 체계적으로 관리하고 싶은 분</p>
+                    </div>
+                    <div class="ac-target">
+                        <div class="ac-target-icon" aria-hidden="true">🎓</div>
+                        <h3>체육·재활 전공자</h3>
+                        <p>학교에서 배운 이론을 실제 평가와 손기술로 연결하고 싶은 예비 전문가</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 배우는 것 / 얻는 것 -->
+        <section class="ac-section">
+            <div class="container ac-grid-2 fade-in-up">
+                <div class="ac-feature">
+                    <h3>무엇을 배우나요?</h3>
+                    <ul>
+                        <li><strong>실전 기능해부학 및 운동역학</strong>뼈, 근육, 신경계의 유기적 연결성을 이해하고 보상 패턴을 분석합니다.</li>
+                        <li><strong>부상 기전(Mechanism) 분석</strong>통증 원인을 추적하고 관절의 가동성(Mobility)과 안정성(Stability)을 평가합니다.</li>
+                        <li><strong>1:1 맞춤형 케어 솔루션</strong>패시브 스트레칭과 올바른 움직임을 익히는 능동적 안정화 운동을 결합한 테크닉을 배웁니다.</li>
+                    </ul>
+                </div>
+                <div class="ac-feature">
+                    <h3>수료 후 얻게 되는 것</h3>
+                    <ul>
+                        <li><strong>근거 기반의 전문성</strong>원인과 해결책을 근거를 바탕으로 명확하게 설명하는 전문가로 성장합니다.</li>
+                        <li><strong>폭넓은 대상 관리 역량</strong>고질적인 불편감이 있는 일반인부터 엘리트 선수의 움직임까지 다룰 수 있습니다.</li>
+                        <li><strong>커리어와 상담 경쟁력</strong>확실한 비포·애프터로 상담 전환율과 재등록률을 높이는 데 도움이 됩니다.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 커리큘럼 -->
+        <section class="ac-section ac-bg-light" id="curriculum">
+            <div class="container">
+                <div class="fade-in-up">
+                    <span class="ac-eyebrow">Curriculum</span>
+                    <h2 class="ac-title">아카데미 프로그램</h2>
+                    <p class="ac-sub">현장에 바로 적용할 수 있는 단계별 교육 과정입니다.</p>
+                </div>
+                <div class="ac-grid-3 fade-in-up">
+                    <div class="ac-card">
+                        <span class="ac-card-step">LEVEL 1</span>
+                        <h3>스포츠 컨디셔닝 케어 &lt;기초&gt;</h3>
+                        <ul>
+                            <li>기본 컨디셔닝 케어 이론</li>
+                            <li>기본 상지·하지 패시브 스트레칭</li>
+                            <li>기본 상지·하지 매뉴얼 테크닉</li>
+                            <li>기본 상지·하지 움직임 교육법</li>
+                        </ul>
+                    </div>
+                    <div class="ac-card">
+                        <span class="ac-card-step">LEVEL 2</span>
+                        <h3>스포츠 컨디셔닝 케어 &lt;심화&gt;</h3>
+                        <ul>
+                            <li>심화 컨디셔닝 케어 평가</li>
+                            <li>심화 목, 어깨, 흉부, 흉추, 허리, 견갑골, 복부 패시브 스트레칭</li>
+                            <li>심화 발목, 무릎 아래, 무릎 위, 둔부, 고관절 패시브 스트레칭</li>
+                            <li>심화 목 매뉴얼 테크닉</li>
+                            <li>심화 회전 움직임 교육</li>
+                            <li>심화 도구 사용 케어법</li>
+                        </ul>
+                    </div>
+                    <div class="ac-card">
+                        <span class="ac-card-step">SPECIAL PROGRAM</span>
+                        <h3>컨디셔닝 케어 장비 교육</h3>
+                        <ul>
+                            <li>테라노바 석션 사용법</li>
+                            <li>EMS 에너지 테라피</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 진행 흐름 -->
+        <section class="ac-section">
+            <div class="container">
+                <div class="fade-in-up">
+                    <span class="ac-eyebrow">Process</span>
+                    <h2 class="ac-title">수강까지의 흐름</h2>
+                    <p class="ac-sub">2027년 개강 일정이 확정되면 알림 신청자께 먼저 연락드립니다.</p>
+                </div>
+                <ol class="ac-steps fade-in-up">
+                    <li><h3>개강 알림 신청</h3><p>아래 상담 채널로 "아카데미"라고 남겨 주세요.</p></li>
+                    <li><h3>일정·커리큘럼 안내</h3><p>개강 일정과 세부 커리큘럼, 수강료를 먼저 보내 드립니다.</p></li>
+                    <li><h3>수강 신청 확정</h3><p>원하는 과정(LEVEL 1·2, 장비 과정)을 선택해 등록합니다.</p></li>
+                    <li><h3>교육·실습 진행</h3><p>서폿 안산점에서 이론과 실기 실습을 함께 진행합니다.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 7. 강사진 -->
+        <section class="ac-section ac-instructor">
+            <div class="container">
+                <div class="fade-in-up">
+                    <span class="ac-eyebrow">Instructors</span>
+                    <h2 class="ac-title">강사진 소개</h2>
+                    <p class="ac-sub">매일 현장에서 선수와 회원을 만나는 서폿 코치진이 직접 가르칩니다.</p>
+                </div>
+                <div class="ac-coach-grid fade-in-up">
+                    <img src="/assets/img/coach-jjh.webp" alt="서폿 대표 코치 프로필" loading="lazy" decoding="async" width="1000" height="1413">
+                    <img src="/assets/img/coach-knh.webp" alt="서폿 코치 프로필" loading="lazy" decoding="async" width="794" height="1123">
+                    <img src="/assets/img/coach-leg.webp" alt="서폿 코치 프로필" loading="lazy" decoding="async" width="1000" height="1413">
+                    <img src="/assets/img/coach-ljs.webp" alt="서폿 코치 프로필" loading="lazy" decoding="async" width="794" height="1123">
+                </div>
+                <ul class="ac-creds fade-in-up">
+                    <li>국가공인 건강운동관리사</li>
+                    <li>보건복지부 물리치료사</li>
+                    <li>엘리트 선수 출신 체육인</li>
                 </ul>
+                <p class="ac-more"><a href="/pages/coach">코치별 자격·경력 자세히 보기</a></p>
             </div>
-            
-            <div class="feature-box">
-                <h3>수료 후 얻게 되는 이점</h3>
-                <ul class="feature-list">
-                    <li><strong>독보적인 전문성 확보:</strong> 원인과 해결책을 근거 기반으로 명확히 설명하는 대체 불가능한 전문가</li>
-                    <li><strong>한계점 돌파 및 퍼포먼스 제고:</strong> 고질적 통증 환자부터 엘리트 선수의 움직임 사슬까지 완벽하게 재건축</li>
-                    <li><strong>압도적인 커리어 및 매출 상승:</strong> 확실한 비포&애프터를 통한 상담 전환율 상승 및 압도적인 재등록률 달성</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="curriculum">
+        <!-- 8. 현장 기록 -->
+        <section class="ac-section ac-bg-light">
+            <div class="container">
+                <div class="fade-in-up">
+                    <span class="ac-eyebrow">Archive</span>
+                    <h2 class="ac-title">교육 현장 기록</h2>
+                    <p class="ac-sub">아카데미의 바탕이 된 서폿 연합 스터디와 교육 현장입니다.</p>
+                </div>
+                <div class="ac-archive fade-in-up">
+                    <figure>
+                        <img src="/assets/img/center-4.webp" alt="서폿 연합 스터디 현장" loading="lazy" decoding="async">
+                        <figcaption>서폿 연합 스터디</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/assets/img/center-5-sm.webp" alt="실기 실습 모습" loading="lazy" decoding="async">
+                        <figcaption>실기 실습</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/assets/img/center-1-sm.webp" alt="기능해부학 워크숍" loading="lazy" decoding="async">
+                        <figcaption>기능해부학 워크숍</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/assets/img/weightlifting-mou-02-sm.webp" alt="스태프 교육" loading="lazy" decoding="async">
+                        <figcaption>스태프 교육</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/assets/img/outreach-01-sm.webp" alt="외부 강연" loading="lazy" decoding="async">
+                        <figcaption>외부 강연</figcaption>
+                    </figure>
+                </div>
+                <p class="ac-more"><a href="/pages/study-gallery" style="color: var(--primary);">스터디·교육 아카이브 전체 보기</a></p>
+            </div>
+        </section>
+
+        <!-- 9. 신청 -->
+        <section class="ac-section ac-apply" id="apply">
+            <div class="container fade-in-up">
+                <span class="ac-eyebrow">2027 Open</span>
+                <h2>대체 불가능한 전문가가 될 시간입니다</h2>
+                <p class="ac-apply-lead">개강 알림 신청과 수강 문의는 아래 채널로 편하게 남겨 주세요.</p>
+                <p class="ac-apply-tip">메시지에 "아카데미"라고 적어 주시면 담당 코치가 안내해 드립니다.</p>
+                <div class="channel-list">
+                    <a class="channel-btn channel-kakao" data-channel="kakao" href="#"><span class="channel-name">카카오톡 채널로 신청</span></a>
+                    <a class="channel-btn channel-insta" data-channel="instagram" href="#"><span class="channel-name">인스타그램 DM으로 신청</span></a>
+                </div>
+                <p class="ac-apply-sub">센터 방문 상담을 원하시면 <a href="/pages/contact">문의하기</a>에서 오시는 길과 예약 방법을 확인해 주세요.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
         <div class="container">
-            <div class="fade-in-up">
-                <h2 class="section-title">아카데미 프로그램</h2>
-                <p class="section-subtitle">현장에 즉시 적용 가능한 체계적인 교육 과정</p>
-            </div>
-            
-            <div class="grid-3 fade-in-up">
-                <div class="card">
-                    <span class="card-step">LEVEL 1</span>
-                    <h3>스포츠 컨디셔닝 케어 &lt;기초&gt;</h3>
-                    <ul>
-                        <li>기본 컨디셔닝 케어 이론</li>
-                        <li>기본 상지, 하지 패시브 스트레칭</li>
-                        <li>기본 상지, 하지 메뉴얼 테크닉</li>
-                        <li>기본 상지, 하지 움직임 교육법</li>
-                    </ul>
-                </div>
-                
-                <div class="card">
-                    <span class="card-step">LEVEL 2</span>
-                    <h3>스포츠 컨디셔닝 케어 &lt;심화&gt;</h3>
-                    <ul>
-                        <li>심화 컨디셔닝 케어 평가</li>
-                        <li>심화 목, 어깨, 흉부, 흉추, 허리, 견갑골, 복부 패시브 스트레칭</li>
-                        <li>심화 발목, 무릎 아래, 무릎 위, 둔부, 고관절 패시브 스트레칭</li>
-                        <li>심화 목 메뉴얼 테크닉</li>
-                        <li>심화 회전 움직임 교육</li>
-                        <li>심화 도구 사용 케어법</li>
-                    </ul>
-                </div>
-
-                <div class="card">
-                    <span class="card-step">SPECIAL PROGRAM</span>
-                    <h3>컨디셔닝 케어 장비 교육</h3>
-                    <ul>
-                        <li>테라노바 석션 사용법</li>
-                        <li>EMS 에너지 테라피</li>
-                    </ul>
-                </div>
-            </div>
+            <p class="footer-brand">스포츠 컨디셔닝 서폿 안산점</p>
+            <p>경기도 안산시 단원구 고잔로 54 에이스타워 2층 209호</p>
+            <p>평일 10:00 - 22:00 · 토 10:00 - 18:00 · 일요일 휴무</p>
+            <p class="footer-links"><a href="/pages/contact">오시는 길·문의</a> · <a href="/start">처음 오시는 분</a></p>
+            <p>&copy; 2026 스포츠 컨디셔닝 서폿(SUPPORT) 안산점. All Rights Reserved.</p>
         </div>
-    </section>
-
-    <section class="instructor">
-        <div class="container">
-            <div class="fade-in-up">
-                <h2 class="section-title">강사진 소개</h2>
-                <p class="section-subtitle">결과로 증명하는 서폿 아카데미의 마스터 코치</p>
-            </div>
-            
-            <div class="instructor-img-wrapper fade-in-up">
-                <img src="https://via.placeholder.com/1200x600/111625/ffffff?text=Professional+Instructor+Profile+Image" alt="강사진 프로필">
-            </div>
-        </div>
-    </section>
-
-    <section id="apply" class="contact">
-        <div class="container fade-in-up">
-            <h2>대체 불가능한 전문가가 될 시간입니다.</h2>
-            <p>서폿 아카데미 수강에 관한 궁금한 점이 있으시다면 지금 바로 문의해 주세요.</p>
-            
-            <div class="button-group">
-                <a href="https://docs.google.com/forms/..." target="_blank" class="btn primary-btn">구글 폼으로 신청 및 문의하기</a>
-                <a href="#" class="btn outline-btn">강의 일정 확인하기</a>
-            </div>
-        </div>
-    </section>
+    </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target); 
-                    }
+        (function () {
+            var els = document.querySelectorAll('.fade-in-up');
+            if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('visible'); }); return; }
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
                 });
-            }, observerOptions);
-
-            const animatedElements = document.querySelectorAll('.fade-in-up');
-            animatedElements.forEach(el => observer.observe(el));
-        });
+            }, { threshold: 0.1 });
+            els.forEach(function (el) { io.observe(el); });
+        })();
     </script>
 </body>
 </html>
