@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>스터디·교육 아카이브 | 스포츠 컨디셔닝 서폿 안산점</title>
     <meta name="description" content="스포츠 컨디셔닝 서폿의 연합 스터디와 교육 현장 기록입니다.">
-    <link rel="icon" href="/assets/img/logo-192.webp" type="image/webp">
-    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="icon" href="../assets/img/logo-192.webp" type="image/webp">
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard-dynamic-subset.css">
-    <link rel="stylesheet" href="/css/style.css?v=20261201b">
-    <script src="/js/site.js?v=20261201b" defer></script>
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="../css/style.css?v=v2-20261201">
+    <script src="../js/site.js?v=v2-20261201" defer></script>
     
     <style>
         /* 프리미엄 비대칭 갤러리 (매거진 스타일) */
@@ -24,7 +25,7 @@
 
         .gallery-item {
             position: relative;
-            border-radius: 12px;
+            border-radius: 18px;
             overflow: hidden;
             background-color: #f1f5f9;
             cursor: pointer;
@@ -104,45 +105,222 @@
         .modal-close-btn { position: absolute; top: 30px; right: 40px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
-<body class="about-page">
+<body class="about-page has-localnav">
 
-    <div class="fixed-top-area">
-        <div class="top-slogan-banner">
-            <div class="container text-center">
-                <span>안산 최초 스포츠 컨디셔닝 전문 센터</span>
-            </div>
-        </div>
-        <header>
-            <div class="header-container">
-                <div class="logo"><a href="/" class="logo-link"><img src="/assets/img/logo-header.webp" alt="서폿 로고" width="35" height="30">스포츠 컨디셔닝 서폿</a></div>
-                <nav id="main-nav" aria-label="주 메뉴">
-                    <ul>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/start">상담 안내</a></li>
-                        <li><a href="/pages/about">서폿 소개</a></li>
-                        <li><a href="/pages/coach">코치 소개</a></li>
-                        <li><a href="/pages/pricing">가격 안내</a></li>
-                        <li><a href="/pages/reviews">후기 모음</a></li>
-                        <li><a class="active" href="/pages/academy">아카데미</a></li>
-                        <li><a href="/pages/contact">문의하기</a></li>
-                        <li><a href="/pages/journal">서폿 저널</a></li>
+    <header class="site-header" id="top">
+        <div class="gnav" id="gnav">
+            <div class="gnav-bar">
+                <a class="gnav-logo" href="../index.html" aria-label="스포츠 컨디셔닝 서폿 홈"><img src="../assets/img/logo-symbol.webp" alt="서폿" width="231" height="96"></a>
+                <nav class="gnav-menu" id="gnav-menu" aria-label="주 메뉴">
+                    <ul class="gnav-list">
+                        <li class="gnav-item">
+                            <a class="gnav-link" href="../start.html" aria-expanded="false">상담 안내</a>
+                            <button class="gnav-sub-toggle" type="button" aria-label="상담 안내 하위 메뉴 열기"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                            <div class="gnav-flyout">
+                                <div class="gnav-flyout-inner">
+                                    <button class="gnav-back" type="button"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M7 1.5L1.5 7 7 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>전체 메뉴</span></button>
+                                    <div class="fly-col fly-col-main">
+                                        <h2 class="fly-eyebrow">상담 안내</h2>
+                                        <ul>
+                                            <li><a class="fly-lg" href="../start.html">처음 오시는 분</a></li>
+                                            <li><a class="fly-lg" href="../start.html#process">진행 과정</a></li>
+                                            <li><a class="fly-lg" href="../start.html#faq">자주 묻는 질문</a></li>
+                                            <li><a class="fly-lg" href="../start.html#apply">상담 신청</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="fly-col">
+                                        <h2 class="fly-eyebrow">대상별 안내</h2>
+                                        <ul>
+                                            <li><a class="fly-sm" href="../start.html#athlete">유소년 스포츠 선수</a></li>
+                                            <li><a class="fly-sm" href="../start.html#amateur">생활스포츠 동호인</a></li>
+                                            <li><a class="fly-sm" href="../start.html#care">근골격계 불편감</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="gnav-item">
+                            <a class="gnav-link" href="../pages/about.html" aria-current="page" aria-expanded="false">서폿 소개</a>
+                            <button class="gnav-sub-toggle" type="button" aria-label="서폿 소개 하위 메뉴 열기"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                            <div class="gnav-flyout">
+                                <div class="gnav-flyout-inner">
+                                    <button class="gnav-back" type="button"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M7 1.5L1.5 7 7 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>전체 메뉴</span></button>
+                                    <div class="fly-col fly-col-main">
+                                        <h2 class="fly-eyebrow">서폿 소개</h2>
+                                        <ul>
+                                            <li><a class="fly-lg" href="../pages/about.html">서폿 소개</a></li>
+                                            <li><a class="fly-lg" href="../pages/about.html#facility">시설 둘러보기</a></li>
+                                            <li><a class="fly-lg" href="../pages/about.html#scope">연구·출강</a></li>
+                                            <li><a class="fly-lg" href="../pages/study-gallery.html">스터디 아카이브</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="fly-col">
+                                        <h2 class="fly-eyebrow">함께하기</h2>
+                                        <ul>
+                                            <li><a class="fly-sm" href="../pages/collaboration.html">협업·제휴 안내</a></li>
+                                            <li><a class="fly-sm" href="https://forms.gle/He8fv86Y6pEE51ey9" target="_blank" rel="noopener">기업 및 단체 제휴 문의</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="gnav-item">
+                            <a class="gnav-link" href="../pages/coach.html" aria-expanded="false">코치 소개</a>
+                            <button class="gnav-sub-toggle" type="button" aria-label="코치 소개 하위 메뉴 열기"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                            <div class="gnav-flyout">
+                                <div class="gnav-flyout-inner">
+                                    <button class="gnav-back" type="button"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M7 1.5L1.5 7 7 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>전체 메뉴</span></button>
+                                    <div class="fly-col fly-col-main">
+                                        <h2 class="fly-eyebrow">코치 소개</h2>
+                                        <ul>
+                                            <li><a class="fly-lg" href="../pages/coach.html">코치진 보기</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="fly-col">
+                                        <h2 class="fly-eyebrow">전문 자격</h2>
+                                        <ul>
+                                            <li><span class="fly-text">국가공인 건강운동관리사</span></li>
+                                            <li><span class="fly-text">보건복지부 면허 물리치료사</span></li>
+                                            <li><span class="fly-text">엘리트 선수 출신 체육인</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="gnav-item">
+                            <a class="gnav-link" href="../pages/pricing.html" aria-expanded="false">가격 안내</a>
+                            <button class="gnav-sub-toggle" type="button" aria-label="가격 안내 하위 메뉴 열기"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                            <div class="gnav-flyout">
+                                <div class="gnav-flyout-inner">
+                                    <button class="gnav-back" type="button"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M7 1.5L1.5 7 7 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>전체 메뉴</span></button>
+                                    <div class="fly-col fly-col-main">
+                                        <h2 class="fly-eyebrow">프로그램</h2>
+                                        <ul>
+                                            <li><a class="fly-lg" href="../pages/pricing.html#conditioning">스포츠 컨디셔닝 케어</a><span class="fly-price">60분 · 1회 90,000원</span></li>
+                                            <li><a class="fly-lg" href="../pages/pricing.html#theranova">테라노바 기기 테라피</a><span class="fly-price">30분 · 1회 50,000원</span></li>
+                                            <li><a class="fly-lg" href="../pages/pricing.html#training">무브먼트 테크닉</a><span class="fly-price">50분 · 회당 70,000원부터</span></li>
+                                        </ul>
+                                    </div>
+                                    <div class="fly-col">
+                                        <h2 class="fly-eyebrow">요금 안내</h2>
+                                        <ul>
+                                            <li><a class="fly-sm" href="../pages/pricing.html">전체 요금표 보기</a></li>
+                                            <li><a class="fly-sm" href="../start.html#apply">상담 신청</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="fly-col">
+                                        <h2 class="fly-eyebrow">안내</h2>
+                                        <ul>
+                                            <li><span class="fly-text">모든 요금은 부가세(VAT) 별도</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="gnav-item">
+                            <a class="gnav-link" href="../pages/reviews.html" aria-expanded="false">후기 모음</a>
+                            <button class="gnav-sub-toggle" type="button" aria-label="후기 모음 하위 메뉴 열기"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                            <div class="gnav-flyout">
+                                <div class="gnav-flyout-inner">
+                                    <button class="gnav-back" type="button"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M7 1.5L1.5 7 7 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>전체 메뉴</span></button>
+                                    <div class="fly-col fly-col-main">
+                                        <h2 class="fly-eyebrow">후기 모음</h2>
+                                        <ul>
+                                            <li><a class="fly-lg" href="../pages/reviews.html">회원 후기</a></li>
+                                            <li><a class="fly-lg" href="../pages/reviews.html#photos">회원님들이 남긴 사진</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="fly-col">
+                                        <h2 class="fly-eyebrow">네이버 플레이스</h2>
+                                        <ul>
+                                            <li><a class="fly-sm" href="https://m.place.naver.com/place/1297992851/review" target="_blank" rel="noopener">네이버 리뷰 553개 모두 보기</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="gnav-item">
+                            <a class="gnav-link" href="../pages/academy.html" aria-expanded="false">아카데미</a>
+                            <button class="gnav-sub-toggle" type="button" aria-label="아카데미 하위 메뉴 열기"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                            <div class="gnav-flyout">
+                                <div class="gnav-flyout-inner">
+                                    <button class="gnav-back" type="button"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M7 1.5L1.5 7 7 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>전체 메뉴</span></button>
+                                    <div class="fly-col fly-col-main">
+                                        <h2 class="fly-eyebrow">SUPPORT ACADEMY</h2>
+                                        <ul>
+                                            <li><a class="fly-lg" href="../pages/academy.html">아카데미 소개</a></li>
+                                            <li><a class="fly-lg" href="../pages/academy.html#curriculum">커리큘럼</a></li>
+                                            <li><a class="fly-lg" href="../pages/academy.html#instructors">강사진</a></li>
+                                            <li><a class="fly-lg" href="../pages/academy.html#apply">개강 알림 신청</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="fly-col">
+                                        <h2 class="fly-eyebrow">2027년 첫 기수 개강 예정</h2>
+                                        <ul>
+                                            <li><a class="fly-sm" href="../pages/academy.html#archive">교육 현장 기록</a></li>
+                                            <li><a class="fly-sm" href="../pages/study-gallery.html">스터디 아카이브</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="gnav-item"><a class="gnav-link" href="../pages/Journal.html">서폿 저널</a></li>
+                        <li class="gnav-item">
+                            <a class="gnav-link" href="../pages/contact.html" aria-expanded="false">문의하기</a>
+                            <button class="gnav-sub-toggle" type="button" aria-label="문의하기 하위 메뉴 열기"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                            <div class="gnav-flyout">
+                                <div class="gnav-flyout-inner">
+                                    <button class="gnav-back" type="button"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M7 1.5L1.5 7 7 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>전체 메뉴</span></button>
+                                    <div class="fly-col fly-col-main">
+                                        <h2 class="fly-eyebrow">문의하기</h2>
+                                        <ul>
+                                            <li><a class="fly-lg" href="../pages/contact.html#channels">상담 채널</a></li>
+                                            <li><a class="fly-lg" href="../pages/contact.html#location">오시는 길·주차</a></li>
+                                            <li><a class="fly-lg" href="../pages/contact.html#partnership">기업·단체 제휴</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="fly-col">
+                                        <h2 class="fly-eyebrow">운영 시간</h2>
+                                        <ul>
+                                            <li><span class="fly-text">평일 10:00 - 22:00</span></li>
+                                            <li><span class="fly-text">토 10:00 - 18:00</span></li>
+                                            <li><span class="fly-text">일요일 휴무</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="gnav-mobile-foot">
+                            <p>경기도 안산시 단원구 고잔로 54 에이스타워 2층 209호</p>
+                            <p>평일 10:00 - 22:00 · 토 10:00 - 18:00 · 일요일 휴무</p>
+                            <div class="channel-list">
+                                <a class="channel-btn channel-kakao" data-channel="kakao" href="#"><span class="channel-name">카카오톡 상담</span></a>
+                                <a class="channel-btn channel-naver" data-channel="naver" href="#"><span class="channel-name">네이버 예약</span></a>
+                                <a class="channel-btn channel-insta" data-channel="instagram" href="#"><span class="channel-name">인스타그램 DM</span></a>
+                            </div>
+                        </li>
                     </ul>
                 </nav>
-                <div class="header-right-group">
-                    <a href="https://map.naver.com/p/search/%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF/place/1297992851?placePath=/ticket?bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&from=map&fromPanelNum=2&timestamp=202606231609&locale=ko&svcName=map_pcv5&searchText=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&entry=pll&fromNxList=true&filterType=%EC%97%85%EC%B2%B4&bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&searchType=place&c=13.53,0,0,0,dh" class="btn-top-accent" target="_blank" rel="noopener">예약하기</a>
-                    <button class="menu-toggle-btn" id="menuToggle" type="button" aria-label="메뉴 열기" aria-controls="main-nav" aria-expanded="false">
-                        <span></span><span></span><span></span>
-                    </button>
+                <div class="gnav-actions">
+                    <a class="gnav-cta" href="https://map.naver.com/p/search/%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF/place/1297992851?placePath=/ticket?bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&from=map&fromPanelNum=2&timestamp=202606231609&locale=ko&svcName=map_pcv5&searchText=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&entry=pll&fromNxList=true&filterType=%EC%97%85%EC%B2%B4&bk_query=%EC%95%88%EC%82%B0%20%EC%84%9C%ED%8F%BF&searchType=place&c=13.53,0,0,0,dh" target="_blank" rel="noopener">예약하기</a>
+                    <button class="gnav-burger" id="gnavBurger" type="button" aria-label="메뉴 열기" aria-controls="gnav-menu" aria-expanded="false"><span></span><span></span></button>
                 </div>
             </div>
-        </header>
-    </div>
+        </div>
+        <nav class="localnav" aria-label="스터디 아카이브 페이지 메뉴">
+            <div class="localnav-inner">
+                <a class="localnav-title" href="../pages/study-gallery.html">스터디 아카이브</a>
+                <a class="localnav-cta" href="../pages/academy.html">아카데미 보기</a>
+            </div>
+        </nav>
+    </header>
+    <div class="gnav-scrim" aria-hidden="true"></div>
 
 
     <main class="container" style="padding-top: calc(var(--header-h) + 50px); padding-bottom: 80px;">
         
         <div style="text-align: center; margin-bottom: 50px;">
-            <span class="badge" style="background-color: #0052cc; color: white; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;">ARCHIVE</span>
+            <span class="badge badge-primary">ARCHIVE</span>
             <h1 class="sub-title" style="margin-top: 15px;">스터디 및 교육 아카이브</h1>
             <p style="font-size: 1.1rem; color: #64748b; line-height: 1.6;">
                 최신 스포츠의과학 근거를 현장에 적용하기 위한<br>컨디셔닝 무브먼트 연구 모임 기록입니다.
@@ -153,8 +331,8 @@
         <div class="premium-gallery">
             
             <!-- 1. 가장 큰 메인 하이라이트 사진 (span-2x2) : 화면에 즉시 로딩 -->
-            <div class="gallery-item span-2x2" onclick="openGalleryModal('/assets/img/center-4.webp', '서폿 연합 스터디 1회차 메인')">
-                <img src="/assets/img/center-4.webp" alt="스터디 1" decoding="async">
+            <div class="gallery-item span-2x2" onclick="openGalleryModal('../assets/img/center-4.webp', '서폿 연합 스터디 1회차 메인')">
+                <img src="../assets/img/center-4.webp" alt="스터디 1" decoding="async">
                 <div class="gallery-overlay">
                     <h4>서폿 연합 스터디 1회차</h4>
                     <span style="font-size: 0.85rem; opacity: 0.8;">하지 상단부 패시브 스트레칭과 테이핑</span>
@@ -162,36 +340,36 @@
             </div>
 
             <!-- 2. 일반 크기 사진 2개 -->
-            <div class="gallery-item" onclick="openGalleryModal('/assets/img/center-5.webp', '실습 진행 모습')">
-                <img src="/assets/img/center-5-sm.webp" alt="스터디 2" decoding="async">
+            <div class="gallery-item" onclick="openGalleryModal('../assets/img/center-5.webp', '실습 진행 모습')">
+                <img src="../assets/img/center-5-sm.webp" alt="스터디 2" decoding="async">
             </div>
-            <div class="gallery-item" onclick="openGalleryModal('/assets/img/center-6.webp', '이론 교육')">
-                <img src="/assets/img/center-6-sm.webp" alt="스터디 3" decoding="async">
+            <div class="gallery-item" onclick="openGalleryModal('../assets/img/center-6.webp', '이론 교육')">
+                <img src="../assets/img/center-6-sm.webp" alt="스터디 3" decoding="async">
             </div>
 
             <!-- 3. 가로로 넓은 사진 (span-2x1) -->
-            <div class="gallery-item span-2x1" onclick="openGalleryModal('/assets/img/center-1.webp', '단체 워크숍 현장')">
+            <div class="gallery-item span-2x1" onclick="openGalleryModal('../assets/img/center-1.webp', '단체 워크숍 현장')">
                 <!-- 💡 [성능 최적화] 하단으로 내려가는 사진부터는 lazy 적용 -->
-                <img src="/assets/img/center-1-sm.webp" alt="스터디 4" loading="lazy" decoding="async">
+                <img src="../assets/img/center-1-sm.webp" alt="스터디 4" loading="lazy" decoding="async">
                 <div class="gallery-overlay">
                     <h4>기능해부학 단체 워크숍</h4>
                 </div>
             </div>
 
             <!-- 4. 세로로 긴 사진 (span-1x2) -->
-            <div class="gallery-item span-1x2" onclick="openGalleryModal('/assets/img/center-2.webp', '1:1 자세 교정 실습')">
-                <img src="/assets/img/center-2-sm.webp" alt="스터디 5" loading="lazy" decoding="async">
+            <div class="gallery-item span-1x2" onclick="openGalleryModal('../assets/img/center-2.webp', '1:1 자세 교정 실습')">
+                <img src="../assets/img/center-2-sm.webp" alt="스터디 5" loading="lazy" decoding="async">
             </div>
 
             <!-- 5. 일반 크기 사진들 -->
-            <div class="gallery-item" onclick="openGalleryModal('/assets/img/center-3.webp', '케어 시연')">
-                <img src="/assets/img/center-3-sm.webp" alt="스터디 6" loading="lazy" decoding="async">
+            <div class="gallery-item" onclick="openGalleryModal('../assets/img/center-3.webp', '케어 시연')">
+                <img src="../assets/img/center-3-sm.webp" alt="스터디 6" loading="lazy" decoding="async">
             </div>
-            <div class="gallery-item" onclick="openGalleryModal('/assets/img/weightlifting-mou-02.webp', '스태프 훈련')">
-                <img src="/assets/img/weightlifting-mou-02-sm.webp" alt="스터디 7" loading="lazy" decoding="async">
+            <div class="gallery-item" onclick="openGalleryModal('../assets/img/weightlifting-mou-02.webp', '스태프 훈련')">
+                <img src="../assets/img/weightlifting-mou-02-sm.webp" alt="스터디 7" loading="lazy" decoding="async">
             </div>
-            <div class="gallery-item span-2x1" onclick="openGalleryModal('/assets/img/outreach-01.webp', '외부 초청 강연')">
-                <img src="/assets/img/outreach-01-sm.webp" alt="스터디 8" loading="lazy" decoding="async">
+            <div class="gallery-item span-2x1" onclick="openGalleryModal('../assets/img/outreach-01.webp', '외부 초청 강연')">
+                <img src="../assets/img/outreach-01-sm.webp" alt="스터디 8" loading="lazy" decoding="async">
                 <div class="gallery-overlay">
                     <h4>외부 강사 초청 특별 강연</h4>
                 </div>
@@ -200,7 +378,7 @@
         </div>
 
         <div style="text-align: center; margin-top: 60px;">
-            <a class="btn-main" href="/pages/academy">서폿 아카데미 2027 개강 안내 보기</a>
+            <a class="btn-main" href="../pages/academy.html">서폿 아카데미 2027 개강 안내 보기</a>
         </div>
 
     </main>
@@ -212,13 +390,25 @@
         <div id="galleryCaption" style="color: #fff; text-align: center; margin-top: 15px; font-weight: 700; font-size: 1.1rem; text-shadow: 0 2px 4px rgba(0,0,0,0.8);"></div>
     </div>
 
-    <footer>
+    <footer class="gfoot">
         <div class="container">
-            <p class="footer-brand">스포츠 컨디셔닝 서폿 안산점</p>
-            <p>경기도 안산시 단원구 고잔로 54 에이스타워 2층 209호</p>
-            <p>평일 10:00 - 22:00 · 토 10:00 - 18:00 · 일요일 휴무</p>
-            <p class="footer-links"><a href="/pages/contact">오시는 길·문의</a> · <a href="/start">처음 오시는 분</a></p>
-            <p>&copy; 2026 스포츠 컨디셔닝 서폿(SUPPORT) 안산점. All Rights Reserved.</p>
+            <p class="gfoot-note">모든 요금은 부가세(VAT) 별도 금액입니다. 상담 채널은 카카오톡 채널, 네이버 예약, 인스타그램 DM(@sos_support) 순으로 빠르게 안내해 드립니다.</p>
+            <nav class="gfoot-cols" aria-label="사이트 전체 메뉴">
+                <details class="gfoot-col" open><summary>이용 안내</summary><ul>
+                    <li><a href="../start.html">상담 안내</a></li><li><a href="../pages/pricing.html">가격 안내</a></li><li><a href="../pages/reviews.html">후기 모음</a></li><li><a href="../pages/contact.html">문의하기</a></li></ul></details>
+                <details class="gfoot-col" open><summary>서폿</summary><ul>
+                    <li><a href="../pages/about.html">서폿 소개</a></li><li><a href="../pages/coach.html">코치 소개</a></li><li><a href="../pages/collaboration.html">협업·제휴</a></li><li><a href="../pages/study-gallery.html">스터디 아카이브</a></li></ul></details>
+                <details class="gfoot-col" open><summary>아카데미·저널</summary><ul>
+                    <li><a href="../pages/academy.html">SUPPORT ACADEMY</a></li><li><a href="../pages/academy.html#apply">개강 알림 신청</a></li><li><a href="../pages/Journal.html">서폿 저널</a></li></ul></details>
+                <details class="gfoot-col" open><summary>상담 채널</summary><ul>
+                    <li><a data-channel="kakao" href="#">카카오톡 채널</a></li><li><a data-channel="naver" href="#">네이버 예약</a></li><li><a data-channel="instagram" href="#">인스타그램 DM</a></li><li><a href="https://m.place.naver.com/place/1297992851/review" target="_blank" rel="noopener">네이버 리뷰</a></li></ul></details>
+                <details class="gfoot-col" open><summary>방문 안내</summary><ul>
+                    <li>경기도 안산시 단원구 고잔로 54<br>에이스타워 2층 209호</li><li>평일 10:00 - 22:00</li><li>토 10:00 - 18:00 · 일요일 휴무</li><li><a href="../pages/contact.html#location">오시는 길·주차</a></li></ul></details>
+            </nav>
+            <div class="gfoot-bottom">
+                <span class="gfoot-brand"><img src="../assets/img/logo-mark.webp" alt="" width="159" height="120" loading="lazy">스포츠 컨디셔닝 서폿 안산점</span>
+                <span class="gfoot-legal">&copy; 2026 스포츠 컨디셔닝 서폿(SUPPORT) 안산점. All Rights Reserved.</span>
+            </div>
         </div>
     </footer>
 
