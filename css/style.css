@@ -699,6 +699,7 @@ a.target-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(
 .lp-price-card h3 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
 .lp-price-card small { color: var(--ink-2); font-weight: 600; font-size: 0.85rem; }
 .lp-price { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 900; color: var(--ink); margin: 14px 0 8px; letter-spacing: -0.04em; }
+.lp-price-sub { margin: 0 0 12px; font-size: 0.88rem; font-weight: 700; color: var(--accent); }
 .lp-price-card p:last-child { color: var(--ink-2); font-size: 0.93rem; }
 .price-notice { margin-top: 30px; font-size: 0.9rem; color: var(--ink-2); text-align: center; }
 .price-notice a { color: var(--accent); font-weight: 700; }
@@ -920,6 +921,8 @@ a.target-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(
   .lp-price-card h3 { grid-area: title; font-size: 1.02rem; }
   .lp-price { grid-area: price; font-size: 1.15rem; margin: 0; text-align: right; white-space: nowrap; }
   .lp-price small { display: block; font-size: 0.72rem; }
+  .lp-price-card { grid-template-areas: "title price" "sub sub" "desc desc"; }
+  .lp-price-sub { grid-area: sub; margin: 0; font-size: 0.8rem; text-align: right; }
   .lp-price-card p:last-child { grid-area: desc; font-size: 0.85rem; }
   .cred-list { gap: 6px; }
   .cred-list li { font-size: 0.82rem; padding: 7px 12px; }
