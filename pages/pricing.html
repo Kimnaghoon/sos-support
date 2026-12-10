@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>가격 안내 | 스포츠 컨디셔닝 서폿 안산점</title>
-    <meta name="description" content="스포츠 컨디셔닝 케어, 테라노바 기기 테라피, 무브먼트 테크닉 요금 안내. 모든 요금은 부가세 별도입니다.">
+    <meta name="description" content="첫 방문 1회 체험 59,000원, 스포츠 컨디셔닝 케어 1회 99,000원, 테라노바 기기 테라피 1회 55,000원, 집중 관리 솔루션(4주 단위) 요금 안내. 모든 요금은 부가세 포함입니다.">
     <link rel="canonical" href="https://sos-support.netlify.app/pages/pricing">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="스포츠 컨디셔닝 서폿 안산점">
     <meta property="og:title" content="가격 안내 | 스포츠 컨디셔닝 서폿 안산점">
-    <meta property="og:description" content="스포츠 컨디셔닝 케어, 테라노바 기기 테라피, 무브먼트 테크닉 요금 안내. 모든 요금은 부가세 별도입니다.">
+    <meta property="og:description" content="첫 방문 1회 체험 59,000원, 스포츠 컨디셔닝 케어 1회 99,000원, 테라노바 기기 테라피 1회 55,000원, 집중 관리 솔루션(4주 단위) 요금 안내. 모든 요금은 부가세 포함입니다.">
     <meta property="og:url" content="https://sos-support.netlify.app/pages/pricing">
     <meta property="og:image" content="https://sos-support.netlify.app/assets/img/center-6.webp">
     <link rel="icon" href="../assets/img/logo-192.webp" type="image/webp">
@@ -52,7 +52,60 @@
         .modal-actions .price-btn { flex: 1; border-radius: 999px; border: none; cursor: pointer; font-family: inherit; }
         .modal-actions .btn-close-modal { background-color: #cbd5e1; color: #334155; }
 
+        /* 첫 방문 · 특가 */
+        .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .offer-card { background: #fff; border-radius: 24px; padding: 34px 28px 30px; display: flex; flex-direction: column; gap: 6px; }
+        .offer-card.offer-dark { background: var(--dark-2); color: #fff; }
+        .offer-tag { align-self: flex-start; font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--bg-alt); border-radius: 999px; padding: 6px 12px; margin-bottom: 10px; }
+        .offer-dark .offer-tag { color: var(--gold); background: rgba(197,160,89,0.14); }
+        .offer-name { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; margin: 0; }
+        .offer-meta { color: var(--ink-2); font-size: 0.93rem; margin: 0; }
+        .offer-dark .offer-meta { color: rgba(255,255,255,0.68); }
+        .offer-price { font-size: clamp(1.9rem, 3vw, 2.4rem); font-weight: 900; letter-spacing: -0.04em; margin: 14px 0 4px; }
+        .offer-dark .offer-price { color: var(--gold); }
+        .offer-price small { font-size: 0.5em; font-weight: 700; }
+        .offer-note { font-size: 0.9rem; font-weight: 600; color: var(--ink); margin: 0; }
+        .offer-dark .offer-note { color: #fff; }
+        .offer-note s { color: var(--ink-3); font-weight: 500; }
+        .offer-dark .offer-note s { color: rgba(255,255,255,0.5); }
+
+        .pricing-block-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+        .pricing-block-head .section-title { margin-bottom: 10px; }
+        .pricing-block-head p { color: var(--ink-2); margin: 0; }
+
+        /* 집중 관리 솔루션 표 */
+        .intensive-wrap { max-width: 1000px; margin: 0 auto; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .intensive-table { width: 100%; min-width: 600px; border-collapse: collapse; background: #fff; border-radius: 20px; overflow: hidden; font-variant-numeric: tabular-nums; }
+        .intensive-table th, .intensive-table td { padding: 18px 20px; text-align: right; border-bottom: 1px solid var(--line); }
+        .intensive-table thead th { background: var(--ink); color: #fff; font-size: 0.92rem; font-weight: 700; }
+        .intensive-table thead th.rec { background: var(--accent); }
+        .intensive-table th[scope="row"], .intensive-table thead th:first-child { text-align: left; }
+        .intensive-table th[scope="row"] strong { display: block; font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+        .intensive-table th[scope="row"] span { display: block; font-size: 0.85rem; font-weight: 500; color: var(--ink-2); margin-top: 2px; }
+        .intensive-table td strong { display: block; font-size: 1.12rem; font-weight: 800; color: var(--ink); }
+        .intensive-table td span { display: block; font-size: 0.82rem; color: var(--ink-2); margin-top: 2px; }
+        .intensive-table td.rec { background: #eef4ff; }
+        .intensive-table tbody tr:last-child th, .intensive-table tbody tr:last-child td { border-bottom: 0; }
+        .table-scroll-hint { display: none; text-align: center; font-size: 0.82rem; color: var(--ink-3); margin-top: 10px; }
+
+        /* 이용 안내 */
+        .policy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 1000px; margin: 0 auto; }
+        .policy-card { background: #fff; border-radius: 20px; padding: 26px 26px 24px; }
+        .policy-card h3 { font-size: 1.08rem; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.02em; }
+        .policy-card h3 b { color: var(--accent); margin-right: 6px; }
+        .policy-card ul { margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 0.93rem; line-height: 1.7; }
+        .trial-banner { max-width: 1000px; margin: 20px auto 0; background: var(--dark-2); color: #fff; border-radius: 20px; padding: 22px 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .trial-banner strong { color: var(--gold); }
+
+        #programs .price-click-card { background: var(--bg-alt); }
+        .policy-card { background: var(--bg-alt) !important; }
+        #programs .click-hint-badge { background-color: #fff; }
+        .modal-price-heading { padding: 16px 0 4px; font-size: 0.85rem; font-weight: 800; color: var(--accent); letter-spacing: -0.01em; border-bottom: 1px solid var(--line); }
+        .modal-price-heading:first-child { padding-top: 4px; }
+        .modal-rec { display: inline-block; margin-left: 6px; font-size: 0.72rem; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
+
         @media screen and (max-width: 1024px) {
+            .offer-grid { grid-template-columns: 1fr; max-width: 520px; }
             .pricing-main-grid { grid-template-columns: 1fr; max-width: 520px; }
         }
         @media screen and (max-width: 600px) {
@@ -60,6 +113,9 @@
             .modal-title { font-size: 1.35rem; }
             .modal-session-count { font-size: 0.95rem; }
             .modal-price-val { font-size: 1.05rem; }
+            .policy-grid { grid-template-columns: 1fr; }
+            .table-scroll-hint { display: block; }
+            .trial-banner { padding: 20px 22px; }
         }
     </style>
     <!-- SUPPOT-TRACKING:HEAD -->
@@ -162,9 +218,9 @@
                                     <div class="fly-col fly-col-main">
                                         <h2 class="fly-eyebrow">프로그램</h2>
                                         <ul>
-                                            <li><a class="fly-lg" href="../pages/pricing.html#conditioning">스포츠 컨디셔닝 케어</a><span class="fly-price">60분 · 1회 90,000원</span></li>
-                                            <li><a class="fly-lg" href="../pages/pricing.html#theranova">테라노바 기기 테라피</a><span class="fly-price">30분 · 1회 50,000원</span></li>
-                                            <li><a class="fly-lg" href="../pages/pricing.html#training">무브먼트 테크닉</a><span class="fly-price">50분 · 회당 70,000원부터</span></li>
+                                            <li><a class="fly-lg" href="../pages/pricing.html#conditioning">스포츠 컨디셔닝 케어</a><span class="fly-price">60분 · 1회 99,000원</span></li>
+                                            <li><a class="fly-lg" href="../pages/pricing.html#theranova">테라노바 기기 테라피</a><span class="fly-price">30분 · 1회 55,000원</span></li>
+                                            <li><a class="fly-lg" href="../pages/pricing.html#training">무브먼트 테크닉</a><span class="fly-price">50분 · 4주 308,000원부터</span></li>
                                         </ul>
                                     </div>
                                     <div class="fly-col">
@@ -177,7 +233,8 @@
                                     <div class="fly-col">
                                         <h2 class="fly-eyebrow">안내</h2>
                                         <ul>
-                                            <li><span class="fly-text">모든 요금은 부가세(VAT) 별도</span></li>
+                                            <li><span class="fly-text">첫 방문 1회 체험 59,000원</span></li>
+                                            <li><span class="fly-text">모든 요금은 부가세(VAT) 포함</span></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -277,9 +334,10 @@
             <div class="localnav-inner">
                 <a class="localnav-title" href="../pages/pricing.html">가격 안내</a>
                 <ul class="localnav-links">
-                    <li><a href="#conditioning">컨디셔닝 케어</a></li>
-                    <li><a href="#theranova">테라노바</a></li>
-                    <li><a href="#training">무브먼트 테크닉</a></li>
+                    <li><a href="#first">첫 방문</a></li>
+                    <li><a href="#programs">프로그램</a></li>
+                    <li><a href="#intensive">집중 관리</a></li>
+                    <li><a href="#policy">이용 안내</a></li>
                 </ul>
                 <a class="localnav-cta" href="../start.html#apply">상담 신청</a>
             </div>
@@ -290,12 +348,48 @@
     <section class="sub-page-hero text-center">
         <div class="container">
             <h1 class="sub-title">PRICING</h1>
-            <p class="sub-desc sub-desc-accent">카드를 누르면 회차별 요금표가 나타납니다.</p>
+            <p class="sub-desc sub-desc-accent">모든 요금은 부가세(VAT) 포함 금액입니다.</p>
         </div>
     </section>
 
-    <section class="section-padding bg-light pricing-section">
+    <section class="section-padding bg-light pricing-section" id="first" aria-labelledby="first-title">
         <div class="container">
+            <div class="pricing-block-head">
+                <h2 id="first-title" class="section-title">처음 오셨다면</h2>
+                <p>평가와 1회성 관리는 당일 1회 이용입니다. 첫 방문 체험은 생애 1회만 가능합니다.</p>
+            </div>
+            <div class="offer-grid">
+                <div class="offer-card">
+                    <span class="offer-tag">생애 1회</span>
+                    <h3 class="offer-name">첫 방문 1회 체험</h3>
+                    <p class="offer-meta">60분 · 평가와 1:1 케어</p>
+                    <p class="offer-price">59,000<small>원</small></p>
+                    <p class="offer-note">당일 집중 관리 결제 시 체험비 전액 차감</p>
+                </div>
+                <div class="offer-card offer-dark">
+                    <span class="offer-tag">90분 올인원</span>
+                    <h3 class="offer-name">올인원 시그니처</h3>
+                    <p class="offer-meta">수기 60분 + 기기 30분</p>
+                    <p class="offer-price">129,000<small>원</small></p>
+                    <p class="offer-note"><s>따로 이용 시 154,000원</s> · 25,000원 할인</p>
+                </div>
+                <div class="offer-card">
+                    <span class="offer-tag">점심 한정 11:00 - 14:00</span>
+                    <h3 class="offer-name">30분 집중 릴리즈</h3>
+                    <p class="offer-meta">목 · 어깨 · 허리 중 집중 부위</p>
+                    <p class="offer-price">39,000<small>원</small></p>
+                    <p class="offer-note">점심시간 예약 한정 특가</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding pricing-section" id="programs" aria-labelledby="programs-title">
+        <div class="container">
+            <div class="pricing-block-head">
+                <h2 id="programs-title" class="section-title">프로그램별 요금</h2>
+                <p>카드를 누르면 1회 · 회원권 · 집중 관리 요금이 나타납니다.</p>
+            </div>
             <div class="pricing-main-grid">
                 <button type="button" class="price-click-card featured" onclick="openPriceModal('conditioning')">
                     <span class="price-badge" style="background-color: #1a2536;">60분 집중 과정</span>
@@ -331,13 +425,61 @@
                             <span>동작 패턴 분석으로 움직임의 약점 확인</span>
                             <span>올바른 움직임을 익히는 움직임 개선 교육</span>
                             <span>근활성 인지 무브먼트로 쓰지 못하던 근육 깨우기</span>
-                            <span>주 1~3회, 월 단위로 꾸준히 관리</span>
+                            <span>주 1~3회, 4주 단위 집중 관리 전용</span>
                         </span>
                     </span>
                     <span class="click-hint-badge">요금표 보기</span>
                 </button>
             </div>
-            <p class="price-notice">※ 모든 요금은 부가세(VAT) 별도 금액입니다.</p>
+            <p class="price-notice">※ 모든 요금은 부가세(VAT) 포함 금액입니다.</p>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light pricing-section" id="intensive" aria-labelledby="intensive-title">
+        <div class="container">
+            <div class="pricing-block-head">
+                <h2 id="intensive-title" class="section-title">집중 관리 솔루션</h2>
+                <p>4주 단위 결제 · 최대 5주 안에 사용. 주 2회를 가장 많이 추천합니다.</p>
+            </div>
+            <div class="intensive-wrap">
+                <table class="intensive-table">
+                    <caption class="visually-hidden">집중 관리 솔루션 4주 요금 (부가세 포함)</caption>
+                    <thead>
+                        <tr><th scope="col">프로그램</th><th scope="col">주 1회 (4회)</th><th scope="col" class="rec">주 2회 (8회) · 추천</th><th scope="col">주 3회 (12회)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row"><strong>스포츠 컨디셔닝 케어</strong><span>60분 · 1:1 수기</span></th>
+                            <td><strong>352,000원</strong><span>회당 88,000원</span></td>
+                            <td class="rec"><strong>616,000원</strong><span>회당 77,000원</span></td>
+                            <td><strong>792,000원</strong><span>회당 66,000원</span></td></tr>
+                        <tr><th scope="row"><strong>테라노바 기기 테라피</strong><span>30분 · 온열/석션/EMS</span></th>
+                            <td><strong>198,000원</strong><span>회당 49,500원</span></td>
+                            <td class="rec"><strong>352,000원</strong><span>회당 44,000원</span></td>
+                            <td><strong>462,000원</strong><span>회당 38,500원</span></td></tr>
+                        <tr><th scope="row"><strong>무브먼트 테크닉</strong><span>50분 · 움직임 교육</span></th>
+                            <td><strong>308,000원</strong><span>회당 77,000원</span></td>
+                            <td class="rec"><strong>528,000원</strong><span>회당 66,000원</span></td>
+                            <td><strong>660,000원</strong><span>회당 55,000원</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-scroll-hint">표를 옆으로 밀어 전체 요금을 볼 수 있습니다.</p>
+        </div>
+    </section>
+
+    <section class="section-padding pricing-section" id="policy" aria-labelledby="policy-title">
+        <div class="container">
+            <div class="pricing-block-head">
+                <h2 id="policy-title" class="section-title">이용 안내</h2>
+            </div>
+            <div class="policy-grid">
+                <div class="policy-card"><h3><b>01</b>평가 · 1회성 관리</h3><ul><li>당일 1회 이용 (60분 / 90분)</li><li>첫 방문 체험은 생애 1회 한정</li></ul></div>
+                <div class="policy-card"><h3><b>02</b>집중 관리 (추천)</h3><ul><li>4주 단위 결제 (최대 5주 안에 사용)</li><li>주 1~3회 규칙적 집중 케어</li></ul></div>
+                <div class="policy-card"><h3><b>03</b>연간 회원권</h3><ul><li>10회권 / 20회권 12개월 안에 사용</li><li>유지 관리는 월 2~4회 진행 (격주 1회~주 1회)</li></ul></div>
+                <div class="policy-card"><h3><b>04</b>예약 · 환불 규정</h3><ul><li>변경·취소는 최소 24시간 전 연락</li><li>당일 취소·노쇼 시 1회 차감 / 양도 불가</li></ul></div>
+            </div>
+            <div class="trial-banner"><span>오늘 체험하셨나요?</span><span>당일 집중 관리 결제 시 <strong>체험비 59,000원 전액 차감</strong></span></div>
+            <p class="price-notice">※ 모든 요금은 부가세(VAT) 포함 금액입니다.</p>
         </div>
     </section>
 
@@ -359,7 +501,7 @@
 
     <footer class="gfoot">
         <div class="container">
-            <p class="gfoot-note">모든 요금은 부가세(VAT) 별도 금액입니다. 상담 채널은 카카오톡 채널, 네이버 예약, 인스타그램 DM(@sos_support) 순으로 빠르게 안내해 드립니다.</p>
+            <p class="gfoot-note">모든 요금은 부가세(VAT) 포함 금액입니다. 상담 채널은 카카오톡 채널, 네이버 예약, 인스타그램 DM(@sos_support) 순으로 빠르게 안내해 드립니다.</p>
             <nav class="gfoot-cols" aria-label="사이트 전체 메뉴">
                 <details class="gfoot-col" open><summary>이용 안내</summary><ul>
                     <li><a href="../start.html">상담 안내</a></li><li><a href="../pages/pricing.html">가격 안내</a></li><li><a href="../pages/reviews.html">후기 모음</a></li><li><a href="../pages/contact.html">문의하기</a></li></ul></details>
@@ -380,35 +522,44 @@
     </footer>
 
     <script>
-        // 요금 데이터 (total: 총액, per: 회당 금액, 모두 부가세 별도)
+        // 요금 데이터 (total: 총액, per: 회당 금액, 모두 부가세 포함). heading: 구분 제목, rec: 추천 표시
         const pricingData = {
             conditioning: {
                 badge: "60분 케어 코스", badgeBg: "#1a2536",
-                title: "스포츠 컨디셔닝 케어", desc: "스트레칭, 근막이완, 매뉴얼 테크닉",
+                title: "스포츠 컨디셔닝 케어", desc: "60분 · 1:1 수기 (스트레칭, 근막이완, 매뉴얼 테크닉)",
                 prices: [
-                    { count: "1회", total: "90,000원", per: "1회 이용" },
-                    { count: "5회", total: "440,000원", per: "회당 88,000원" },
-                    { count: "10회", total: "850,000원", per: "회당 85,000원" },
-                    { count: "20회", total: "1,500,000원", per: "회당 75,000원" }
+                    { heading: "1회 · 연간 회원권 (12개월 안에 사용)" },
+                    { count: "1회", total: "99,000원", per: "당일 1회 이용" },
+                    { count: "10회권", total: "935,000원", per: "회당 93,500원" },
+                    { count: "20회권", total: "1,650,000원", per: "회당 82,500원" },
+                    { heading: "집중 관리 솔루션 (4주 단위 · 최대 5주 안에 사용)" },
+                    { count: "주 1회 (4회)", total: "352,000원", per: "회당 88,000원" },
+                    { count: "주 2회 (8회)", total: "616,000원", per: "회당 77,000원", rec: true },
+                    { count: "주 3회 (12회)", total: "792,000원", per: "회당 66,000원" }
                 ]
             },
             theranova: {
                 badge: "30분 테라피 코스", badgeBg: "#0052cc",
-                title: "테라노바 기기 테라피", desc: "온열 찜질, 석션, 바이브레이션, EMS 에너지 테라피",
+                title: "테라노바 기기 테라피", desc: "30분 · 온열, 석션, 바이브레이션, EMS 에너지 테라피",
                 prices: [
-                    { count: "1회", total: "50,000원", per: "1회 이용" },
-                    { count: "5회", total: "235,000원", per: "회당 47,000원" },
-                    { count: "10회", total: "440,000원", per: "회당 44,000원" },
-                    { count: "20회", total: "760,000원", per: "회당 38,000원" }
+                    { heading: "1회 · 연간 회원권 (12개월 안에 사용)" },
+                    { count: "1회", total: "55,000원", per: "당일 1회 이용" },
+                    { count: "10회권", total: "510,000원", per: "회당 51,000원" },
+                    { count: "20회권", total: "920,000원", per: "회당 46,000원" },
+                    { heading: "집중 관리 솔루션 (4주 단위 · 최대 5주 안에 사용)" },
+                    { count: "주 1회 (4회)", total: "198,000원", per: "회당 49,500원" },
+                    { count: "주 2회 (8회)", total: "352,000원", per: "회당 44,000원", rec: true },
+                    { count: "주 3회 (12회)", total: "462,000원", per: "회당 38,500원" }
                 ]
             },
             training: {
                 badge: "50분 운동 코스", badgeBg: "#475569",
-                title: "무브먼트 테크닉", desc: "동작 패턴 분석, 움직임 개선 교육, 근활성 인지 무브먼트",
+                title: "무브먼트 테크닉", desc: "50분 · 동작 패턴 분석, 움직임 개선 교육 (집중 관리 전용)",
                 prices: [
-                    { count: "주 1회 (월 4회)", total: "280,000원", per: "회당 70,000원" },
-                    { count: "주 2회 (월 8회)", total: "480,000원", per: "회당 60,000원" },
-                    { count: "주 3회 (월 12회)", total: "600,000원", per: "회당 50,000원" }
+                    { heading: "집중 관리 솔루션 (4주 단위 · 최대 5주 안에 사용)" },
+                    { count: "주 1회 (4회)", total: "308,000원", per: "회당 77,000원" },
+                    { count: "주 2회 (8회)", total: "528,000원", per: "회당 66,000원", rec: true },
+                    { count: "주 3회 (12회)", total: "660,000원", per: "회당 55,000원" }
                 ]
             }
         };
@@ -421,9 +572,10 @@
             badge.style.backgroundColor = data.badgeBg;
             document.getElementById('modalTitle').textContent = data.title;
             document.getElementById('modalDesc').textContent = data.desc;
-            document.getElementById('modalPriceList').innerHTML = data.prices.map(item => `
+            document.getElementById('modalPriceList').innerHTML = data.prices.map(item => item.heading ? `
+                <div class="modal-price-heading">${item.heading}</div>` : `
                 <div class="modal-price-row">
-                    <span class="modal-session-count">${item.count}</span>
+                    <span class="modal-session-count">${item.count}${item.rec ? '<span class="modal-rec">추천</span>' : ''}</span>
                     <div class="modal-price-group">
                         <span class="modal-price-val ${item.undecided ? 'undecided' : ''}">${item.total}</span>
                         <span class="modal-price-unit">${item.per}</span>
